@@ -3,19 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NutriPoint - Weight Watchers Meal Plan Week 1</title>
+    <title>Week of April 7–13 Meal Plan | ashley's NutriPoint</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        /* ── M3 Design Tokens ── */
         :root {
-            /* M3 Color System */
             --md-sys-color-primary: #006a6a;
             --md-sys-color-on-primary: #ffffff;
             --md-sys-color-primary-container: #6ff7f6;
@@ -23,1408 +17,1322 @@
             --md-sys-color-secondary: #4a6363;
             --md-sys-color-on-secondary: #ffffff;
             --md-sys-color-secondary-container: #cce8e7;
-            --md-sys-color-on-secondary-container: #031f1f;
-            --md-sys-color-tertiary: #4a6363;
+            --md-sys-color-on-secondary-container: #051f1f;
+            --md-sys-color-tertiary: #4b607c;
             --md-sys-color-on-tertiary: #ffffff;
-            --md-sys-color-tertiary-container: #cce8e7;
+            --md-sys-color-tertiary-container: #d3e4ff;
+            --md-sys-color-on-tertiary-container: #041c35;
             --md-sys-color-error: #ba1a1a;
             --md-sys-color-on-error: #ffffff;
+            --md-sys-color-error-container: #ffdad6;
+            --md-sys-color-on-error-container: #410002;
             --md-sys-color-background: #fafdfc;
-            --md-sys-color-on-background: #191c1b;
+            --md-sys-color-on-background: #191c1c;
             --md-sys-color-surface: #fafdfc;
-            --md-sys-color-on-surface: #191c1b;
+            --md-sys-color-on-surface: #191c1c;
+            --md-sys-color-surface-container-lowest: #ffffff;
             --md-sys-color-surface-container-low: #f4f7f6;
             --md-sys-color-surface-container: #eef1f0;
-            --md-sys-color-surface-container-high: #e8ebe9;
+            --md-sys-color-surface-container-high: #e9ebea;
+            --md-sys-color-surface-container-highest: #e3e6e5;
             --md-sys-color-outline: #6f7979;
             --md-sys-color-outline-variant: #bec9c8;
-            --md-sys-color-points-container: #fff3e0;
-            --md-sys-color-points: #e65100;
-            --md-sys-color-primary-dark: #005555;
-
-            /* Elevation */
-            --md-elevation-0: none;
-            --md-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
-            --md-elevation-2: 0 3px 6px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.12);
-            --md-elevation-3: 0 10px 20px rgba(0, 0, 0, 0.15), 0 3px 6px rgba(0, 0, 0, 0.1);
-            --md-elevation-4: 0 15px 25px rgba(0, 0, 0, 0.15), 0 5px 10px rgba(0, 0, 0, 0.05);
+            --md-sys-color-inverse-surface: #2d3131;
+            --md-sys-color-inverse-on-surface: #eff1f0;
+            --walmart-blue: #0071DC;
+            --md-sys-shape-corner-none: 0px;
+            --md-sys-shape-corner-extra-small: 4px;
+            --md-sys-shape-corner-small: 8px;
+            --md-sys-shape-corner-medium: 12px;
+            --md-sys-shape-corner-large: 16px;
+            --md-sys-shape-corner-extra-large: 28px;
+            --md-sys-shape-corner-full: 9999px;
+            --md-font-family: 'Roboto', sans-serif;
         }
 
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
         body {
-            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: var(--md-font-family);
             background-color: var(--md-sys-color-background);
             color: var(--md-sys-color-on-background);
             line-height: 1.5;
         }
 
-        /* Header */
-        header {
-            background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, var(--md-sys-color-primary-dark) 100%);
+        /* ── Header ── */
+        .m3-header {
+            background: linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-secondary));
             color: var(--md-sys-color-on-primary);
-            padding: 24px 20px;
-            box-shadow: var(--md-elevation-2);
+            padding: 24px 16px;
+            text-align: center;
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .m3-header-content { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .m3-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+        .m3-logo svg { height: 48px; width: auto; }
+        .m3-header h1 { font-size: 28px; font-weight: 400; line-height: 36px; margin-bottom: 4px; }
+        .m3-header p { font-size: 14px; opacity: 0.9; }
+
+        /* ── Container ── */
+        .m3-container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+
+        /* ── Stats Bar ── */
+        .m3-stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--md-sys-color-surface-container);
+            padding: 16px;
+            border-radius: var(--md-sys-shape-corner-medium);
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .m3-stat-item { text-align: center; min-width: 80px; }
+        .m3-stat-number { font-size: 28px; font-weight: 400; line-height: 36px; color: var(--md-sys-color-primary); }
+        .m3-stat-label { font-size: 12px; font-weight: 500; color: var(--md-sys-color-outline); line-height: 16px; }
+
+        /* ── Section ── */
+        .m3-section { margin-bottom: 32px; }
+        .m3-section-title {
+            font-size: 22px;
+            font-weight: 400;
+            line-height: 28px;
+            color: var(--md-sys-color-on-surface);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--md-sys-color-primary-container);
         }
 
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
+        /* ── Recipe Grid ── */
+        .m3-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+
+        /* ── Recipe Card ── */
+        .m3-recipe-card {
+            background-color: var(--md-sys-color-surface-container-low);
+            border-radius: var(--md-sys-shape-corner-medium);
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+            position: relative;
+        }
+        .m3-recipe-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); transform: translateY(-2px); }
+        .m3-recipe-card.selected { outline: 2px solid var(--md-sys-color-primary); }
+
+        .recipe-select-row {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 12px;
+            padding: 12px 16px 0;
         }
+        .recipe-select-label { font-size: 14px; font-weight: 500; color: var(--md-sys-color-primary); }
 
-        .logo-container {
-            width: 80px;
-            height: 60px;
-            flex-shrink: 0;
-        }
-
-        .logo-container svg {
+        .m3-recipe-image {
             width: 100%;
-            height: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: var(--md-sys-color-surface-container-high);
+            display: block;
+        }
+        .m3-recipe-image-placeholder {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--md-sys-color-primary-container), var(--md-sys-color-secondary-container));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
         }
 
-        .header-text h1 {
-            font-size: 28px;
+        .m3-recipe-content { padding: 16px; }
+        .day-label {
+            font-size: 11px;
             font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--md-sys-color-outline);
             margin-bottom: 4px;
         }
+        .m3-recipe-title { font-size: 16px; font-weight: 500; line-height: 24px; color: var(--md-sys-color-on-surface); margin-bottom: 8px; }
 
-        .header-text p {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-
-        /* Stats Bar */
-        .stats-bar {
-            display: flex;
-            gap: 20px;
-            padding: 16px 20px;
-            background-color: var(--md-sys-color-surface-container-low);
-            border-bottom: 1px solid var(--md-sys-color-outline-variant);
-            flex-wrap: wrap;
-        }
-
-        .stats-bar-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            width: 100%;
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .stat-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-        }
-
-        .stat-label {
-            color: var(--md-sys-color-outline);
-            font-weight: 500;
-        }
-
-        .stat-value {
-            font-weight: 700;
-            color: var(--md-sys-color-primary);
-            font-size: 18px;
-        }
-
-        /* Main Container */
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 24px 20px;
-        }
-
-        /* Section Headers */
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .section-header h2 {
-            font-size: 24px;
-            font-weight: 500;
-            color: var(--md-sys-color-primary);
-        }
-
-        .section-header-icon {
-            width: 32px;
-            height: 32px;
+        .m3-recipe-meta { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+        .m3-recipe-badge {
             background-color: var(--md-sys-color-primary-container);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--md-sys-color-primary);
-            font-weight: bold;
-        }
-
-        .section-header-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 8px;
-        }
-
-        .select-all-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 24px;
-            background-color: var(--md-sys-color-primary);
-            color: var(--md-sys-color-on-primary);
-            border: none;
-            border-radius: 9999px;
-            font-family: 'Roboto', sans-serif;
-            font-size: 14px;
+            color: var(--md-sys-color-on-primary-container);
+            padding: 4px 12px;
+            border-radius: var(--md-sys-shape-corner-full);
+            font-size: 12px;
             font-weight: 500;
-            cursor: pointer;
-            transition: background-color 0.2s ease, box-shadow 0.2s ease;
             white-space: nowrap;
         }
-
-        .select-all-btn:hover {
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        .m3-recipe-badge.soup-badge {
+            background-color: var(--md-sys-color-tertiary-container);
+            color: var(--md-sys-color-on-tertiary-container);
         }
+        .m3-recipe-time { font-size: 12px; color: var(--md-sys-color-outline); }
 
-        .select-all-btn:focus-visible {
-            outline: 2px solid var(--md-sys-color-primary);
-            outline-offset: 2px;
-        }
-
-        .select-all-btn.all-selected {
-            background-color: var(--md-sys-color-secondary-container);
-            color: var(--md-sys-color-on-secondary-container);
-        }
-
-        .select-all-btn .btn-icon {
-            font-size: 18px;
-        }
-
-        /* Recipe Grid */
-        .recipe-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 16px;
-            margin-bottom: 40px;
-        }
-
-        @media (max-width: 768px) {
-            .recipe-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (min-width: 769px) and (max-width: 1024px) {
-            .recipe-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        /* Recipe Card */
-        .recipe-card {
-            background-color: var(--md-sys-color-surface);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: var(--md-elevation-1);
-            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        /* Recipe Accordion */
+        .m3-recipe-details { margin-top: 12px; }
+        .m3-expand-btn {
+            background: transparent;
             border: 1px solid var(--md-sys-color-outline-variant);
-        }
-
-        .recipe-card:hover {
-            box-shadow: var(--md-elevation-2);
-            transform: translateY(-2px);
-        }
-
-        .recipe-card.selected {
-            border: 2px solid var(--md-sys-color-primary);
-            box-shadow: var(--md-elevation-3);
-        }
-
-        .recipe-image-container {
-            position: relative;
-            width: 100%;
-            padding-bottom: 66.67%;
-            overflow: hidden;
-            background-color: var(--md-sys-color-surface-container);
-        }
-
-        .recipe-image {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .recipe-checkbox {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            width: 24px;
-            height: 24px;
+            border-radius: var(--md-sys-shape-corner-full);
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
             cursor: pointer;
-            accent-color: var(--md-sys-color-primary);
-        }
-
-        .recipe-card-content {
-            padding: 16px;
-        }
-
-        .recipe-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 12px;
-            gap: 8px;
-        }
-
-        .recipe-title {
-            flex: 1;
-        }
-
-        .recipe-day {
-            font-size: 12px;
-            color: var(--md-sys-color-outline);
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .recipe-name {
-            font-size: 18px;
-            font-weight: 500;
-            color: var(--md-sys-color-on-surface);
-            margin-bottom: 8px;
-        }
-
-        .recipe-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .badge {
+            color: var(--md-sys-color-primary);
+            transition: background-color 0.2s ease;
             display: inline-flex;
             align-items: center;
-            padding: 4px 12px;
-            background-color: var(--md-sys-color-primary-container);
-            color: var(--md-sys-color-primary);
-            border-radius: 8px;
+            gap: 6px;
+        }
+        .m3-expand-btn:hover { background-color: var(--md-sys-color-primary-container); }
+        .m3-expandable { display: none; margin-top: 16px; }
+        .m3-expandable.open { display: block; }
+        .m3-expandable h4 { font-size: 14px; font-weight: 500; margin-bottom: 8px; color: var(--md-sys-color-secondary); }
+        .m3-expandable ul, .m3-expandable ol { padding-left: 20px; font-size: 14px; line-height: 24px; color: var(--md-sys-color-on-surface); }
+        .m3-expandable ol li { margin-bottom: 6px; }
+        .m3-point-calc {
+            background-color: var(--md-sys-color-surface-container);
+            border-radius: var(--md-sys-shape-corner-small);
+            padding: 10px 12px;
             font-size: 12px;
-            font-weight: 600;
-        }
-
-        .badge.points {
-            background-color: var(--md-sys-color-points-container);
-            color: var(--md-sys-color-points);
-        }
-
-        .recipe-times {
-            display: flex;
-            gap: 12px;
-            font-size: 13px;
             color: var(--md-sys-color-outline);
-            margin-bottom: 12px;
+            margin-top: 12px;
+            border-left: 3px solid var(--md-sys-color-primary);
         }
 
-        .time-item {
+        /* Source + Feedback Row */
+        .m3-recipe-footer {
             display: flex;
             align-items: center;
-            gap: 4px;
-        }
-
-        .collapsible-section {
-            margin-bottom: 12px;
-        }
-
-        .collapsible-header {
-            background-color: transparent;
-            border: none;
-            padding: 0;
-            display: flex;
             justify-content: space-between;
-            align-items: center;
-            width: 100%;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--md-sys-color-primary);
-            cursor: pointer;
-            gap: 8px;
-            transition: color 0.2s ease;
-        }
-
-        .collapsible-header:hover {
-            color: var(--md-sys-color-primary);
-            opacity: 0.8;
-        }
-
-        .collapsible-toggle {
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.2s ease;
-        }
-
-        .collapsible-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
-            padding: 0;
-        }
-
-        .collapsible-content.open {
-            max-height: 500px;
-            padding: 12px 0;
-        }
-
-        .ingredients-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .ingredients-list li {
-            padding: 6px 0;
-            font-size: 13px;
-            color: var(--md-sys-color-on-surface);
-            border-bottom: 1px solid var(--md-sys-color-outline-variant);
-            padding-bottom: 6px;
-            margin-bottom: 6px;
-        }
-
-        .ingredients-list li:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-
-        .directions-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .directions-list li {
-            padding: 8px 0 8px 24px;
-            font-size: 13px;
-            color: var(--md-sys-color-on-surface);
-            position: relative;
-            margin-bottom: 8px;
-        }
-
-        .directions-list li:before {
-            content: attr(data-step);
-            position: absolute;
-            left: 0;
-            top: 0;
-            font-weight: 600;
-            color: var(--md-sys-color-primary);
-            min-width: 20px;
-        }
-
-        .recipe-actions {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            margin-top: 12px;
             padding-top: 12px;
             border-top: 1px solid var(--md-sys-color-outline-variant);
-        }
-
-        .recipe-source {
-            flex: 1;
-        }
-
-        .source-link {
-            font-size: 12px;
-            color: var(--md-sys-color-primary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: opacity 0.2s ease;
-        }
-
-        .source-link:hover {
-            opacity: 0.8;
-            text-decoration: underline;
-        }
-
-        .feedback-buttons {
-            display: flex;
+            flex-wrap: wrap;
             gap: 8px;
         }
-
-        .feedback-btn {
-            width: 44px;
-            height: 44px;
+        .m3-recipe-source { font-size: 12px; }
+        .m3-recipe-source a { color: var(--md-sys-color-primary); text-decoration: none; }
+        .m3-recipe-source a:hover { text-decoration: underline; }
+        .m3-recipe-feedback { display: flex; align-items: center; gap: 8px; }
+        .m3-feedback-label { font-size: 12px; color: var(--md-sys-color-outline); }
+        .m3-feedback-btn {
+            background: transparent;
             border: 1px solid var(--md-sys-color-outline-variant);
-            background-color: var(--md-sys-color-surface);
-            border-radius: 6px;
+            border-radius: var(--md-sys-shape-corner-full);
+            padding: 6px 10px;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 16px;
             transition: all 0.2s ease;
             color: var(--md-sys-color-outline);
+            min-width: 40px;
+            min-height: 40px;
         }
+        .m3-feedback-btn:hover { background-color: var(--md-sys-color-surface-container); border-color: var(--md-sys-color-outline); }
+        .m3-feedback-btn.liked { background-color: var(--md-sys-color-primary-container); border-color: var(--md-sys-color-primary); color: var(--md-sys-color-primary); }
+        .m3-feedback-btn.disliked { background-color: #ffdad6; border-color: var(--md-sys-color-error); color: var(--md-sys-color-error); }
 
-        .feedback-btn:hover {
-            background-color: var(--md-sys-color-surface-container);
-            border-color: var(--md-sys-color-outline);
-        }
-
-        .feedback-btn.active {
-            background-color: var(--md-sys-color-primary);
-            color: var(--md-sys-color-on-primary);
-            border-color: var(--md-sys-color-primary);
-        }
-
-        /* Shopping List Section */
-        .shopping-section {
+        /* ── Shopping List ── */
+        .m3-empty-state {
+            text-align: center;
+            padding: 32px;
+            color: var(--md-sys-color-outline);
+            font-size: 16px;
             background-color: var(--md-sys-color-surface-container-low);
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 24px;
-            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-sys-shape-corner-medium);
         }
 
-        .shopping-category {
-            margin-bottom: 24px;
-        }
-
-        .shopping-category:last-child {
-            margin-bottom: 0;
-        }
-
+        .category-block { margin-bottom: 20px; }
         .category-title {
             font-size: 14px;
-            font-weight: 600;
-            color: var(--md-sys-color-primary);
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 12px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--md-sys-color-primary);
+            color: var(--md-sys-color-secondary);
+            padding: 8px 12px;
+            background-color: var(--md-sys-color-secondary-container);
+            border-radius: var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small) 0 0;
+        }
+        .category-items {
+            background-color: var(--md-sys-color-surface-container-lowest);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-top: none;
+            border-radius: 0 0 var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small);
+            overflow: hidden;
         }
 
-        .shopping-item {
+        .m3-list-item {
             display: flex;
             align-items: center;
+            min-height: 56px;
+            padding: 10px 16px;
             gap: 12px;
-            padding: 10px;
-            background-color: var(--md-sys-color-surface);
-            border-radius: 8px;
-            margin-bottom: 8px;
-            border: 1px solid var(--md-sys-color-outline-variant);
-            transition: all 0.2s ease;
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+            transition: background-color 0.2s ease;
         }
+        .m3-list-item:last-child { border-bottom: none; }
+        .m3-list-item:hover { background-color: var(--md-sys-color-surface-container-low); }
+        .m3-list-item.item-checked .m3-list-item-label { text-decoration: line-through; color: var(--md-sys-color-outline); }
 
-        .shopping-item:hover {
-            background-color: var(--md-sys-color-surface-container);
-        }
-
-        .shopping-item.checked {
-            opacity: 0.6;
-        }
-
-        .shopping-item.checked .item-name {
-            text-decoration: line-through;
-            color: var(--md-sys-color-outline);
-        }
-
-        .shopping-item-checkbox {
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
+        .m3-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--md-sys-color-outline);
+            border-radius: 4px;
             cursor: pointer;
-            accent-color: var(--md-sys-color-primary);
-            padding: 12px;
-            margin: -12px;
+            position: relative;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .m3-checkbox:checked { background-color: var(--md-sys-color-primary); border-color: var(--md-sys-color-primary); }
+        .m3-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 6px;
+            height: 11px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
         }
 
-        .item-name {
-            flex: 1;
+        .m3-list-item-label { flex: 1; font-size: 16px; line-height: 24px; }
+        .m3-list-item-qty { font-size: 14px; color: var(--md-sys-color-outline); white-space: nowrap; margin-right: 8px; }
+
+        .m3-walmart-btn {
+            background-color: var(--walmart-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--md-sys-shape-corner-full);
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.2s ease;
+            flex-shrink: 0;
+        }
+        .m3-walmart-btn:hover { opacity: 0.88; }
+
+        /* ── Staples ── */
+        .m3-staples-section {
+            margin-top: 24px;
+            padding: 20px;
+            background-color: var(--md-sys-color-surface-container-low);
+            border-radius: var(--md-sys-shape-corner-medium);
+            border: 2px dashed var(--md-sys-color-outline-variant);
+        }
+        .m3-staples-title { font-size: 16px; font-weight: 500; color: var(--md-sys-color-outline); margin-bottom: 6px; }
+        .m3-staples-note { font-size: 12px; color: var(--md-sys-color-outline); font-style: italic; margin-bottom: 16px; }
+        .staples-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+        .staple-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background-color: var(--md-sys-color-surface-container);
+            border-radius: var(--md-sys-shape-corner-small);
             font-size: 14px;
+        }
+
+        /* ── Filled Button ── */
+        .m3-button-filled {
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            border: none;
+            border-radius: var(--md-sys-shape-corner-full);
+            padding: 10px 24px;
+            font-family: var(--md-font-family);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+        .m3-button-filled:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.2); opacity: 0.92; }
+
+        /* ── Filter Chips ── */
+        .m3-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .m3-chip {
+            background-color: transparent;
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: var(--md-sys-shape-corner-small);
+            padding: 8px 16px;
+            font-family: var(--md-font-family);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
             color: var(--md-sys-color-on-surface);
         }
-
-        .walmart-btn {
-            padding: 6px 12px;
-            background-color: var(--md-sys-color-primary);
-            color: var(--md-sys-color-on-primary);
-            border: none;
-            border-radius: 9999px;
-            font-size: 12px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            flex-shrink: 0;
+        .m3-chip.selected {
+            background-color: var(--md-sys-color-secondary-container);
+            border-color: transparent;
+            color: var(--md-sys-color-on-secondary-container);
         }
+        .m3-chip:hover { background-color: var(--md-sys-color-surface-container); }
 
-        .walmart-btn:hover {
-            opacity: 0.9;
-            box-shadow: var(--md-elevation-1);
-        }
-
-        .walmart-btn:active {
-            transform: scale(0.98);
-        }
-
-        /* Empty State */
-        .empty-state {
+        /* ── Footer ── */
+        .m3-footer {
             text-align: center;
-            padding: 40px 20px;
+            padding: 24px;
+            background-color: var(--md-sys-color-surface-container);
+            margin-top: 32px;
+            font-size: 14px;
             color: var(--md-sys-color-outline);
         }
 
-        .empty-state-icon {
-            font-size: 48px;
-            margin-bottom: 16px;
+        /* ── Responsive ── */
+        @media (min-width: 600px) {
+            .m3-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 1025px) {
+            .m3-grid { grid-template-columns: repeat(3, 1fr); }
+            .m3-container { padding: 24px; }
+        }
+        @media (max-width: 599px) {
+            .m3-header h1 { font-size: 22px; }
+            .m3-logo svg { height: 36px; }
+            .m3-walmart-btn { padding: 6px 10px; font-size: 12px; }
+            .m3-list-item { flex-wrap: wrap; min-height: auto; padding: 12px; }
+            .m3-list-item-label { flex: 1 0 60%; }
         }
 
-        .empty-state p {
-            font-size: 14px;
-        }
-
-        /* Staples Section */
-        .staples-toggle {
-            background-color: var(--md-sys-color-surface-container);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            padding: 16px 20px;
-            border-radius: 12px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0;
-            width: 100%;
-            transition: all 0.2s ease;
-        }
-
-        .staples-toggle:hover {
-            background-color: var(--md-sys-color-surface-container-high);
-        }
-
-        .staples-toggle.open {
-            background-color: var(--md-sys-color-primary-container);
-            border-radius: 12px 12px 0 0;
-            margin-bottom: 0;
-        }
-
-        .staples-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease;
-            border: 0 solid var(--md-sys-color-outline-variant);
-            border-radius: 0 0 12px 12px;
-        }
-
-        .staples-content.open {
-            max-height: 2000px;
-            overflow-y: auto;
-            margin-bottom: 16px;
-            border-width: 0 1px 1px 1px;
-            padding: 8px 0;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--md-sys-color-surface-container);
-            padding: 24px 20px;
-            text-align: center;
-            color: var(--md-sys-color-outline);
-            font-size: 13px;
-            border-top: 1px solid var(--md-sys-color-outline-variant);
-            margin-top: 40px;
-        }
-
-        /* Buttons */
-        .btn {
-            padding: 8px 16px;
-            border-radius: 8px;
-            border: none;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .btn-primary {
-            background-color: var(--md-sys-color-primary);
-            color: var(--md-sys-color-on-primary);
-        }
-
-        .btn-primary:hover {
-            box-shadow: var(--md-elevation-2);
-        }
-
-        .btn-tonal {
-            background-color: var(--md-sys-color-primary-container);
-            color: var(--md-sys-color-primary);
-        }
-
-        .btn-tonal:hover {
-            background-color: var(--md-sys-color-primary-container);
-            opacity: 0.9;
-        }
-
-        /* Focus States */
-        .btn:focus-visible,
-        .walmart-btn:focus-visible,
-        .feedback-btn:focus-visible,
-        .staples-toggle:focus-visible,
-        input[type="checkbox"]:focus-visible {
-            outline: 2px solid var(--md-sys-color-primary);
-            outline-offset: 2px;
+        @media print {
+            .m3-header { position: static; }
+            .m3-feedback-btn, .m3-expand-btn, .m3-walmart-btn { display: none; }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="header-content">
-            <div class="logo-container">
-                <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#1B6D2F;stop-opacity:1" />
-                            <stop offset="100%" style="stop-color:#89D98B;stop-opacity:1" />
-                        </linearGradient>
-                        <linearGradient id="dotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#3B8745;stop-opacity:1" />
-                            <stop offset="100%" style="stop-color:#A4F6A5;stop-opacity:1" />
-                        </linearGradient>
-                    </defs>
-                    <g transform="translate(28, 30)">
-                        <path d="M 50 140 L 75 10 Q 78 0 81 10 L 106 140" stroke="url(#leafGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
-                        <line x1="58" y1="95" x2="98" y2="95" stroke="#1B6D2F" stroke-width="5" stroke-linecap="round"/>
-                        <path d="M 81 35 Q 105 15, 115 40 Q 108 28, 81 35 Z" fill="url(#dotGrad)" opacity="0.9"/>
-                        <path d="M 81 35 Q 95 10, 120 20" stroke="#1B6D2F" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-                    </g>
-                    <text x="170" y="128" font-family="'Segoe UI', 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="72" font-weight="300" letter-spacing="8" fill="#ffffff">ashley</text>
-                    <circle cx="548" cy="125" r="6" fill="url(#dotGrad)"/>
-                </svg>
-            </div>
-            <div class="header-text">
-                <h1>NutriPoint</h1>
-                <p>Weight Watchers Meal Plan - Week 1</p>
-            </div>
+
+<!-- ════════════════════════ HEADER ════════════════════════ -->
+<header class="m3-header">
+    <div class="m3-header-content">
+        <a href="#" class="m3-logo">
+            <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#1B6D2F;stop-opacity:1"/>
+                        <stop offset="100%" style="stop-color:#89D98B;stop-opacity:1"/>
+                    </linearGradient>
+                    <linearGradient id="dotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#3B8745;stop-opacity:1"/>
+                        <stop offset="100%" style="stop-color:#A4F6A5;stop-opacity:1"/>
+                    </linearGradient>
+                </defs>
+                <g transform="translate(28,30)">
+                    <path d="M 50 140 L 75 10 Q 78 0 81 10 L 106 140" stroke="url(#leafGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <line x1="58" y1="95" x2="98" y2="95" stroke="#1B6D2F" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M 81 35 Q 105 15, 115 40 Q 108 28, 81 35 Z" fill="url(#dotGrad)" opacity="0.9"/>
+                    <path d="M 81 35 Q 95 10, 120 20" stroke="#1B6D2F" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                </g>
+                <text x="170" y="128" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="72" font-weight="300" letter-spacing="8" fill="#ffffff">ashley</text>
+                <circle cx="548" cy="125" r="6" fill="url(#dotGrad)"/>
+            </svg>
+        </a>
+        <div>
+            <h1>Week of April 7–13, 2026</h1>
+            <p>7 WW-Friendly Dinners · All Under 6 Points · Family Servings of 4+</p>
         </div>
-    </header>
+    </div>
+</header>
+
+<!-- ════════════════════════ MAIN ════════════════════════ -->
+<main class="m3-container">
 
     <!-- Stats Bar -->
-    <div class="stats-bar">
-        <div class="stats-bar-content">
-            <div class="stat-item">
-                <span class="stat-label">Recipes Selected:</span>
-                <span class="stat-value" id="recipe-count">0</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-label">Shopping Items:</span>
-                <span class="stat-value" id="item-count">0</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-label">Items Checked:</span>
-                <span class="stat-value" id="checked-count">0</span>
-            </div>
+    <div class="m3-stats-bar">
+        <div class="m3-stat-item">
+            <div class="m3-stat-number" id="stat-recipes">0</div>
+            <div class="m3-stat-label">Recipes Selected</div>
+        </div>
+        <div class="m3-stat-item">
+            <div class="m3-stat-number" id="stat-items">0</div>
+            <div class="m3-stat-label">Shopping Items</div>
+        </div>
+        <div class="m3-stat-item">
+            <div class="m3-stat-number" id="stat-checked">0</div>
+            <div class="m3-stat-label">Items Checked Off</div>
+        </div>
+        <div class="m3-stat-item">
+            <div class="m3-stat-number">7</div>
+            <div class="m3-stat-label">Dinners This Week</div>
         </div>
     </div>
 
-    <!-- Main Container -->
-    <div class="container">
-        <!-- Recipe Cards Section -->
-        <div class="section-header-row">
-            <div class="section-header">
-                <div class="section-header-icon">📋</div>
-                <h2>Weekly Recipes</h2>
-            </div>
-            <button class="select-all-btn" id="select-all-btn" onclick="toggleSelectAll()">
-                <span class="btn-icon">☑</span> Select All
+    <!-- ════ RECIPES SECTION ════ -->
+    <div class="m3-section">
+        <h2 class="m3-section-title">🍽 Select Your Recipes</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <p style="font-size:14px;color:var(--md-sys-color-outline);margin:0;">Check recipes you plan to cook — your shopping list will update automatically below.</p>
+            <button class="m3-button-filled" id="select-all-btn" onclick="toggleSelectAll(this)" style="white-space:nowrap;">
+                ✅ Add All Recipes
             </button>
         </div>
-        <p style="margin-bottom: 24px; color: var(--md-sys-color-outline); font-size: 14px;">Select recipes to add their ingredients to your shopping list. All recipes are from Skinnytaste.com</p>
 
-        <div class="recipe-grid" id="recipe-grid">
-            <!-- Recipe cards will be generated by JavaScript -->
-        </div>
+        <div class="m3-grid" id="recipes-grid">
 
-        <!-- Shopping List Section -->
-        <div class="section-header" style="margin-top: 40px;">
-            <div class="section-header-icon">🛒</div>
-            <h2>Shopping List</h2>
-        </div>
+            <!-- ── RECIPE 1: Slow Cooker Chicken Enchilada Soup ── -->
+            <div class="m3-recipe-card" id="card-r1" data-recipe-id="r1">
+                <div class="recipe-select-row">
+                    <input type="checkbox" class="m3-checkbox" id="cb-r1" data-recipe-id="r1" onchange="handleRecipeSelection(this)" aria-label="Select Slow Cooker Chicken Enchilada Soup">
+                    <label for="cb-r1" class="recipe-select-label">Add to plan</label>
+                </div>
+                <img class="m3-recipe-image"
+                     src="slow-cooker-chicken-enchilada-soup.png"
+                     alt="Slow Cooker Chicken Enchilada Soup in a bowl"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="m3-recipe-image-placeholder" style="display:none;">🫕</div>
+                <div class="m3-recipe-content">
+                    <div class="day-label">Monday · Soup &amp; Slow Cooker</div>
+                    <h3 class="m3-recipe-title">Slow Cooker Chicken Enchilada Soup</h3>
+                    <div class="m3-recipe-meta">
+                        <span class="m3-recipe-badge">3 WW Points</span>
+                        <span class="m3-recipe-badge soup-badge">🍲 Slow Cooker</span>
+                        <span class="m3-recipe-badge" style="background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);">6 Servings</span>
+                        <span class="m3-recipe-time">⏱ Prep: 10 min · Cook: 4–6 hrs (low)</span>
+                    </div>
 
-        <div class="shopping-section">
-            <div id="shopping-list-content">
-                <div class="empty-state">
-                    <div class="empty-state-icon">📝</div>
-                    <p>Select recipes above to generate your shopping list</p>
+                    <div class="m3-recipe-details">
+                        <button class="m3-expand-btn" onclick="toggleDetails('details-r1', this)">
+                            <span>▼</span> View Ingredients &amp; Directions
+                        </button>
+                        <div id="details-r1" class="m3-expandable">
+                            <h4>Ingredients (6 servings)</h4>
+                            <ul>
+                                <li>1½ lbs boneless skinless chicken breasts</li>
+                                <li>1 can (15 oz) black beans, drained &amp; rinsed</li>
+                                <li>1 can (15 oz) whole-kernel corn, drained</li>
+                                <li>1 can (10 oz) Rotel diced tomatoes with green chiles</li>
+                                <li>1 can (10 oz) red enchilada sauce</li>
+                                <li>2 cups low-sodium chicken broth</li>
+                                <li>1 tsp cumin</li>
+                                <li>1 tsp garlic powder</li>
+                                <li>1 tsp chili powder</li>
+                                <li>Salt &amp; pepper to taste</li>
+                                <li><em>Optional toppings:</em> plain non-fat Greek yogurt, fresh cilantro, lime wedges</li>
+                            </ul>
+                            <h4 style="margin-top:14px;">Directions</h4>
+                            <ol>
+                                <li>Place chicken breasts in the bottom of a 6-quart slow cooker.</li>
+                                <li>Add black beans, corn, Rotel tomatoes, enchilada sauce, and chicken broth.</li>
+                                <li>Sprinkle in cumin, garlic powder, chili powder, salt, and pepper. Stir to combine.</li>
+                                <li>Cover and cook on LOW for 4–6 hours or HIGH for 2–3 hours, until chicken is cooked through.</li>
+                                <li>Remove chicken, shred with two forks, and return to the slow cooker. Stir.</li>
+                                <li>Ladle into bowls and top with a dollop of Greek yogurt, fresh cilantro, and a squeeze of lime. Enjoy!</li>
+                            </ol>
+                            <div class="m3-point-calc">
+                                <strong>Point Breakdown (per serving):</strong><br>
+                                Chicken breast (4 oz): 0 pts (ZeroPoint) · Black beans: 0 pts (ZeroPoint) · Corn: 0 pts · Enchilada sauce (2 tbsp): ~2 pts · Chicken broth: 0 pts · Spices: 0 pts<br>
+                                <strong>≈ 3 WW Points per serving</strong> · ~265 cal · 27g protein · 1.5g sat fat · 5g sugar
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="m3-recipe-footer">
+                        <div class="m3-recipe-source">Source: <a href="https://www.skinnytaste.com/crock-pot-chicken-enchilada-soup/" target="_blank" rel="noopener">Skinnytaste.com ↗</a></div>
+                        <div class="m3-recipe-feedback">
+                            <span class="m3-feedback-label">Rate it:</span>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r1','like')" title="I liked this!" aria-label="Like recipe">👍</button>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r1','dislike')" title="I didn't like this" aria-label="Dislike recipe">👎</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Optional Staples Section -->
-        <button class="staples-toggle" id="staples-toggle">
-            <span style="font-weight: 500; color: var(--md-sys-color-on-surface);">Optional Staples (Check Your Pantry First)</span>
-            <span class="collapsible-toggle" id="staples-toggle-icon">▼</span>
-        </button>
-        <div class="staples-content" id="staples-content">
-            <div class="shopping-category">
-                <div class="category-title">Pantry Staples</div>
-                <div id="staples-list">
-                    <!-- Staples will be generated by JavaScript -->
+            <!-- ── RECIPE 2: Ground Turkey Taco Skillet ── -->
+            <div class="m3-recipe-card" id="card-r2" data-recipe-id="r2">
+                <div class="recipe-select-row">
+                    <input type="checkbox" class="m3-checkbox" id="cb-r2" data-recipe-id="r2" onchange="handleRecipeSelection(this)" aria-label="Select Ground Turkey Taco Skillet">
+                    <label for="cb-r2" class="recipe-select-label">Add to plan</label>
+                </div>
+                <img class="m3-recipe-image"
+                     src="Ground-turkey-taco-skillet.png"
+                     alt="Ground Turkey Taco Skillet with beans and salsa"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="m3-recipe-image-placeholder" style="display:none;">🥘</div>
+                <div class="m3-recipe-content">
+                    <div class="day-label">Tuesday · One-Pan Dinner</div>
+                    <h3 class="m3-recipe-title">Ground Turkey Taco Skillet</h3>
+                    <div class="m3-recipe-meta">
+                        <span class="m3-recipe-badge">4 WW Points</span>
+                        <span class="m3-recipe-badge" style="background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);">4 Servings</span>
+                        <span class="m3-recipe-time">⏱ Prep: 10 min · Cook: 20 min</span>
+                    </div>
+                    <div class="m3-recipe-details">
+                        <button class="m3-expand-btn" onclick="toggleDetails('details-r2', this)">
+                            <span>▼</span> View Ingredients &amp; Directions
+                        </button>
+                        <div id="details-r2" class="m3-expandable">
+                            <h4>Ingredients (4 servings)</h4>
+                            <ul>
+                                <li>1 lb 93% lean ground turkey</li>
+                                <li>1 can (15 oz) pinto beans, drained &amp; rinsed</li>
+                                <li>1 cup frozen corn, thawed</li>
+                                <li>1 cup salsa (your favorite brand)</li>
+                                <li>½ cup low-sodium chicken broth</li>
+                                <li>1 packet (1 oz) taco seasoning (or 2 tsp cumin + 1 tsp chili powder + ½ tsp garlic powder)</li>
+                                <li>1 tsp olive oil</li>
+                                <li>Salt &amp; pepper to taste</li>
+                                <li><em>Optional toppings:</em> shredded lettuce, diced tomato, fresh cilantro, lime, non-fat Greek yogurt</li>
+                            </ul>
+                            <h4 style="margin-top:14px;">Directions</h4>
+                            <ol>
+                                <li>Heat olive oil in a large skillet over medium-high heat.</li>
+                                <li>Add ground turkey and cook, breaking it apart, for 6–8 minutes until no longer pink.</li>
+                                <li>Sprinkle in taco seasoning and stir to coat. Cook 1 minute.</li>
+                                <li>Add pinto beans, corn, salsa, and chicken broth. Stir to combine.</li>
+                                <li>Reduce heat to medium-low. Simmer uncovered 8–10 minutes, stirring occasionally, until liquid is mostly absorbed.</li>
+                                <li>Taste and adjust seasoning. Serve with optional toppings and enjoy!</li>
+                            </ol>
+                            <div class="m3-point-calc">
+                                <strong>Point Breakdown (per serving):</strong><br>
+                                Ground turkey 93% lean (4 oz): ~2 pts · Pinto beans: 0 pts (ZeroPoint) · Corn (¼ cup): 0 pts · Salsa (¼ cup): 0 pts · Olive oil (¼ tsp): ~0.5 pts · Taco seasoning: 0 pts<br>
+                                <strong>≈ 4 WW Points per serving</strong> · ~300 cal · 28g protein · 2.5g sat fat · 3g sugar
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m3-recipe-footer">
+                        <div class="m3-recipe-source">Source: <a href="https://www.skinnytaste.com/turkey-taco-skillet/" target="_blank" rel="noopener">Skinnytaste.com ↗</a></div>
+                        <div class="m3-recipe-feedback">
+                            <span class="m3-feedback-label">Rate it:</span>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r2','like')" title="I liked this!" aria-label="Like recipe">👍</button>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r2','dislike')" title="I didn't like this" aria-label="Dislike recipe">👎</button>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <!-- ── RECIPE 3: Sheet Pan Chicken Fajitas ── -->
+            <div class="m3-recipe-card" id="card-r3" data-recipe-id="r3">
+                <div class="recipe-select-row">
+                    <input type="checkbox" class="m3-checkbox" id="cb-r3" data-recipe-id="r3" onchange="handleRecipeSelection(this)" aria-label="Select Sheet Pan Chicken Fajitas">
+                    <label for="cb-r3" class="recipe-select-label">Add to plan</label>
+                </div>
+                <img class="m3-recipe-image"
+                     src="sheet-pan-chicken-fajitas.png"
+                     alt="Sheet Pan Chicken Fajitas with colorful bell peppers"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="m3-recipe-image-placeholder" style="display:none;">🌮</div>
+                <div class="m3-recipe-content">
+                    <div class="day-label">Wednesday · Sheet Pan</div>
+                    <h3 class="m3-recipe-title">Sheet Pan Chicken Fajitas</h3>
+                    <div class="m3-recipe-meta">
+                        <span class="m3-recipe-badge">3 WW Points</span>
+                        <span class="m3-recipe-badge" style="background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);">4 Servings</span>
+                        <span class="m3-recipe-time">⏱ Prep: 10 min · Cook: 20–22 min</span>
+                    </div>
+                    <div class="m3-recipe-details">
+                        <button class="m3-expand-btn" onclick="toggleDetails('details-r3', this)">
+                            <span>▼</span> View Ingredients &amp; Directions
+                        </button>
+                        <div id="details-r3" class="m3-expandable">
+                            <h4>Ingredients (4 servings)</h4>
+                            <ul>
+                                <li>1½ lbs boneless skinless chicken breasts, sliced into thin strips</li>
+                                <li>3 bell peppers (red, yellow, orange), seeded &amp; sliced</li>
+                                <li>1 large red onion, sliced</li>
+                                <li>2 tbsp olive oil</li>
+                                <li>1½ tsp cumin</li>
+                                <li>1 tsp chili powder</li>
+                                <li>1 tsp garlic powder</li>
+                                <li>½ tsp smoked paprika</li>
+                                <li>½ tsp onion powder</li>
+                                <li>Salt &amp; pepper to taste</li>
+                                <li>Juice of 1 lime</li>
+                                <li><em>Optional:</em> Serve in lettuce wraps to keep points low, or use low-carb tortillas (adds points)</li>
+                            </ul>
+                            <h4 style="margin-top:14px;">Directions</h4>
+                            <ol>
+                                <li>Preheat oven to 425°F. Line a large rimmed baking sheet with foil.</li>
+                                <li>In a large bowl, toss chicken strips and vegetables with olive oil and all spices until well coated.</li>
+                                <li>Spread evenly in a single layer on the prepared baking sheet.</li>
+                                <li>Roast 18–22 minutes, stirring halfway through, until chicken is cooked through (165°F internal temp) and edges begin to char slightly.</li>
+                                <li>Squeeze lime juice over everything. Taste and adjust seasoning.</li>
+                                <li>Serve in lettuce wraps or on its own with salsa and a dollop of Greek yogurt.</li>
+                            </ol>
+                            <div class="m3-point-calc">
+                                <strong>Point Breakdown (per serving):</strong><br>
+                                Chicken breast (6 oz): 0 pts (ZeroPoint) · Bell peppers &amp; onion: 0 pts · Olive oil (½ tbsp/serving): ~2 pts · Spices + lime: 0 pts<br>
+                                <strong>≈ 3 WW Points per serving</strong> · ~240 cal · 35g protein · 1.5g sat fat · 6g sugar
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m3-recipe-footer">
+                        <div class="m3-recipe-source">Source: <a href="https://www.skinnytaste.com/sheet-pan-chicken-fajitas/" target="_blank" rel="noopener">Skinnytaste.com ↗</a></div>
+                        <div class="m3-recipe-feedback">
+                            <span class="m3-feedback-label">Rate it:</span>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r3','like')" title="I liked this!" aria-label="Like recipe">👍</button>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r3','dislike')" title="I didn't like this" aria-label="Dislike recipe">👎</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── RECIPE 4: Lightened-Up Chicken Parmesan ── -->
+            <div class="m3-recipe-card" id="card-r4" data-recipe-id="r4">
+                <div class="recipe-select-row">
+                    <input type="checkbox" class="m3-checkbox" id="cb-r4" data-recipe-id="r4" onchange="handleRecipeSelection(this)" aria-label="Select Lightened-Up Chicken Parmesan">
+                    <label for="cb-r4" class="recipe-select-label">Add to plan</label>
+                </div>
+                <img class="m3-recipe-image"
+                     src="lightened-up-chicken-parmesan.png"
+                     alt="Lightened-Up Chicken Parmesan with marinara sauce"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="m3-recipe-image-placeholder" style="display:none;">🍗</div>
+                <div class="m3-recipe-content">
+                    <div class="day-label">Thursday · Baked</div>
+                    <h3 class="m3-recipe-title">Lightened-Up Chicken Parmesan</h3>
+                    <div class="m3-recipe-meta">
+                        <span class="m3-recipe-badge">5 WW Points</span>
+                        <span class="m3-recipe-badge" style="background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);">4 Servings</span>
+                        <span class="m3-recipe-time">⏱ Prep: 10 min · Cook: 25 min</span>
+                    </div>
+                    <div class="m3-recipe-details">
+                        <button class="m3-expand-btn" onclick="toggleDetails('details-r4', this)">
+                            <span>▼</span> View Ingredients &amp; Directions
+                        </button>
+                        <div id="details-r4" class="m3-expandable">
+                            <h4>Ingredients (4 servings)</h4>
+                            <ul>
+                                <li>4 boneless skinless chicken breasts (about 4 oz each), pounded thin</li>
+                                <li>½ cup Italian-seasoned breadcrumbs</li>
+                                <li>2 tbsp grated Parmesan cheese, divided</li>
+                                <li>1 egg white</li>
+                                <li>1 cup low-sugar marinara sauce</li>
+                                <li>4 tbsp (¼ cup) part-skim shredded mozzarella cheese</li>
+                                <li>Olive oil spray</li>
+                                <li>½ tsp Italian seasoning</li>
+                                <li>Salt &amp; pepper to taste</li>
+                                <li><em>Serve with:</em> steamed broccoli or a simple green salad (0 pts)</li>
+                            </ul>
+                            <h4 style="margin-top:14px;">Directions</h4>
+                            <ol>
+                                <li>Preheat oven to 400°F. Line a baking sheet with foil and spray with olive oil spray.</li>
+                                <li>In a shallow bowl, mix breadcrumbs, 1 tbsp Parmesan, Italian seasoning, salt, and pepper.</li>
+                                <li>Beat egg white in a separate shallow bowl.</li>
+                                <li>Dip each chicken breast in egg white, then coat evenly in the breadcrumb mixture. Place on the prepared baking sheet.</li>
+                                <li>Lightly spray the top of each piece with olive oil spray.</li>
+                                <li>Bake 15–18 minutes until almost cooked through.</li>
+                                <li>Spoon ¼ cup marinara over each breast. Top each with 1 tbsp mozzarella and remaining Parmesan.</li>
+                                <li>Return to oven and bake another 5–7 minutes until cheese is melted and bubbly and chicken reaches 165°F. Serve immediately.</li>
+                            </ol>
+                            <div class="m3-point-calc">
+                                <strong>Point Breakdown (per serving):</strong><br>
+                                Chicken breast (4 oz): 0 pts (ZeroPoint) · Breadcrumbs (2 tbsp): ~2 pts · Part-skim mozzarella (1 tbsp): ~1 pt · Marinara (¼ cup): ~1 pt · Parmesan (½ tbsp): ~0.5 pts · Egg white: 0 pts<br>
+                                <strong>≈ 5 WW Points per serving</strong> · ~320 cal · 38g protein · 3g sat fat · 4g sugar
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m3-recipe-footer">
+                        <div class="m3-recipe-source">Source: <a href="https://www.skinnytaste.com/lightened-up-chicken-parmesan/" target="_blank" rel="noopener">Skinnytaste.com ↗</a></div>
+                        <div class="m3-recipe-feedback">
+                            <span class="m3-feedback-label">Rate it:</span>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r4','like')" title="I liked this!" aria-label="Like recipe">👍</button>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r4','dislike')" title="I didn't like this" aria-label="Dislike recipe">👎</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── RECIPE 5: Turkey & Veggie Stuffed Bell Peppers ── -->
+            <div class="m3-recipe-card" id="card-r5" data-recipe-id="r5">
+                <div class="recipe-select-row">
+                    <input type="checkbox" class="m3-checkbox" id="cb-r5" data-recipe-id="r5" onchange="handleRecipeSelection(this)" aria-label="Select Turkey Stuffed Bell Peppers">
+                    <label for="cb-r5" class="recipe-select-label">Add to plan</label>
+                </div>
+                <img class="m3-recipe-image"
+                     src="Turkey-veggie-stuffed-bell-peppers.png"
+                     alt="Turkey and Veggie Stuffed Bell Peppers"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="m3-recipe-image-placeholder" style="display:none;">🫑</div>
+                <div class="m3-recipe-content">
+                    <div class="day-label">Friday · Baked</div>
+                    <h3 class="m3-recipe-title">Turkey &amp; Veggie Stuffed Bell Peppers</h3>
+                    <div class="m3-recipe-meta">
+                        <span class="m3-recipe-badge">4 WW Points</span>
+                        <span class="m3-recipe-badge" style="background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);">4 Servings</span>
+                        <span class="m3-recipe-time">⏱ Prep: 15 min · Cook: 30 min</span>
+                    </div>
+                    <div class="m3-recipe-details">
+                        <button class="m3-expand-btn" onclick="toggleDetails('details-r5', this)">
+                            <span>▼</span> View Ingredients &amp; Directions
+                        </button>
+                        <div id="details-r5" class="m3-expandable">
+                            <h4>Ingredients (4 servings — 1 stuffed pepper each)</h4>
+                            <ul>
+                                <li>4 large bell peppers (any color), tops cut off &amp; seeded</li>
+                                <li>1 lb 93% lean ground turkey</li>
+                                <li>1 cup cooked white rice</li>
+                                <li>1 can (14.5 oz) fire-roasted diced tomatoes, drained</li>
+                                <li>½ cup low-sugar marinara sauce, plus more for topping</li>
+                                <li>1 tsp Italian seasoning</li>
+                                <li>1 tsp garlic powder</li>
+                                <li>½ tsp onion powder</li>
+                                <li>¼ cup reduced-fat shredded mozzarella cheese (for topping)</li>
+                                <li>Salt &amp; pepper to taste</li>
+                                <li>Fresh parsley for garnish (optional)</li>
+                            </ul>
+                            <h4 style="margin-top:14px;">Directions</h4>
+                            <ol>
+                                <li>Preheat oven to 375°F.</li>
+                                <li>Cook ground turkey in a skillet over medium-high heat 6–8 minutes, breaking apart, until no longer pink. Drain any excess fat.</li>
+                                <li>Stir in diced tomatoes, marinara, cooked rice, Italian seasoning, garlic powder, onion powder, salt, and pepper. Remove from heat.</li>
+                                <li>Place hollowed peppers upright in a baking dish. Divide filling evenly among the peppers, pressing it in firmly.</li>
+                                <li>Spoon a little extra marinara on top of each pepper. Cover dish tightly with foil.</li>
+                                <li>Bake 25 minutes covered. Remove foil, top each pepper with 1 tbsp mozzarella, and bake uncovered 5 more minutes until cheese melts.</li>
+                                <li>Let rest 5 minutes before serving. Garnish with fresh parsley if desired.</li>
+                            </ol>
+                            <div class="m3-point-calc">
+                                <strong>Point Breakdown (per serving):</strong><br>
+                                Ground turkey (4 oz): ~2 pts · White rice (¼ cup cooked): ~2 pts · Bell pepper: 0 pts · Diced tomatoes: 0 pts · Marinara (2 tbsp): ~0.5 pts · Mozzarella (1 tbsp): ~1 pt<br>
+                                <strong>≈ 4 WW Points per serving</strong> · ~295 cal · 28g protein · 2.5g sat fat · 5g sugar
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m3-recipe-footer">
+                        <div class="m3-recipe-source">Source: <a href="https://www.skinnytaste.com/stuffed-peppers/" target="_blank" rel="noopener">Skinnytaste.com ↗</a></div>
+                        <div class="m3-recipe-feedback">
+                            <span class="m3-feedback-label">Rate it:</span>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r5','like')" title="I liked this!" aria-label="Like recipe">👍</button>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r5','dislike')" title="I didn't like this" aria-label="Dislike recipe">👎</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── RECIPE 6: Garlic Chicken & Zucchini Skillet ── -->
+            <div class="m3-recipe-card" id="card-r6" data-recipe-id="r6">
+                <div class="recipe-select-row">
+                    <input type="checkbox" class="m3-checkbox" id="cb-r6" data-recipe-id="r6" onchange="handleRecipeSelection(this)" aria-label="Select Garlic Chicken and Zucchini Skillet">
+                    <label for="cb-r6" class="recipe-select-label">Add to plan</label>
+                </div>
+                <img class="m3-recipe-image"
+                     src="garlic-chicken-zucchini.png"
+                     alt="Garlic Chicken and Zucchini Skillet with cherry tomatoes"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="m3-recipe-image-placeholder" style="display:none;">🥗</div>
+                <div class="m3-recipe-content">
+                    <div class="day-label">Saturday · Quick Skillet</div>
+                    <h3 class="m3-recipe-title">Garlic Chicken &amp; Zucchini Skillet</h3>
+                    <div class="m3-recipe-meta">
+                        <span class="m3-recipe-badge">2 WW Points</span>
+                        <span class="m3-recipe-badge" style="background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);">4 Servings</span>
+                        <span class="m3-recipe-time">⏱ Prep: 10 min · Cook: 20 min</span>
+                    </div>
+                    <div class="m3-recipe-details">
+                        <button class="m3-expand-btn" onclick="toggleDetails('details-r6', this)">
+                            <span>▼</span> View Ingredients &amp; Directions
+                        </button>
+                        <div id="details-r6" class="m3-expandable">
+                            <h4>Ingredients (4 servings)</h4>
+                            <ul>
+                                <li>1½ lbs boneless skinless chicken breasts, cut into 1-inch chunks</li>
+                                <li>3 medium zucchini, sliced into half-moons</li>
+                                <li>1 cup cherry tomatoes, halved</li>
+                                <li>4 cloves garlic, minced</li>
+                                <li>1 tbsp olive oil</li>
+                                <li>1 tsp Italian seasoning</li>
+                                <li>½ tsp red pepper flakes (optional)</li>
+                                <li>2 tbsp grated Parmesan cheese (for serving)</li>
+                                <li>Salt &amp; pepper to taste</li>
+                                <li>Fresh basil leaves for garnish</li>
+                            </ul>
+                            <h4 style="margin-top:14px;">Directions</h4>
+                            <ol>
+                                <li>Season chicken chunks with salt, pepper, and Italian seasoning.</li>
+                                <li>Heat olive oil in a large skillet over medium-high heat. Add chicken in a single layer (work in batches if needed). Cook 4–5 minutes per side until golden and cooked through (165°F). Transfer to a plate.</li>
+                                <li>In the same skillet, add garlic and sauté 30 seconds until fragrant.</li>
+                                <li>Add zucchini slices. Cook 4–5 minutes, tossing occasionally, until lightly golden but still tender-crisp.</li>
+                                <li>Add cherry tomatoes and red pepper flakes. Cook 2–3 minutes until tomatoes begin to burst.</li>
+                                <li>Return chicken to the skillet. Toss everything together and heat through 1–2 minutes.</li>
+                                <li>Serve topped with grated Parmesan and fresh basil.</li>
+                            </ol>
+                            <div class="m3-point-calc">
+                                <strong>Point Breakdown (per serving):</strong><br>
+                                Chicken breast (6 oz): 0 pts (ZeroPoint) · Zucchini: 0 pts · Cherry tomatoes: 0 pts · Garlic: 0 pts · Olive oil (¼ tbsp/serving): ~1 pt · Parmesan (½ tbsp): ~0.5 pts<br>
+                                <strong>≈ 2 WW Points per serving</strong> · ~225 cal · 38g protein · 1.5g sat fat · 4g sugar
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m3-recipe-footer">
+                        <div class="m3-recipe-source">Source: <a href="https://www.skinnytaste.com/chicken-zucchini-tomato-skillet/" target="_blank" rel="noopener">Skinnytaste.com ↗</a></div>
+                        <div class="m3-recipe-feedback">
+                            <span class="m3-feedback-label">Rate it:</span>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r6','like')" title="I liked this!" aria-label="Like recipe">👍</button>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r6','dislike')" title="I didn't like this" aria-label="Dislike recipe">👎</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── RECIPE 7: Ground Turkey Sweet Potato Skillet ── -->
+            <div class="m3-recipe-card" id="card-r7" data-recipe-id="r7">
+                <div class="recipe-select-row">
+                    <input type="checkbox" class="m3-checkbox" id="cb-r7" data-recipe-id="r7" onchange="handleRecipeSelection(this)" aria-label="Select Ground Turkey Sweet Potato Skillet">
+                    <label for="cb-r7" class="recipe-select-label">Add to plan</label>
+                </div>
+                <img class="m3-recipe-image"
+                     src="turkey-sweet-potato.jpg"
+                     alt="Ground Turkey Sweet Potato Skillet with black beans"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="m3-recipe-image-placeholder" style="display:none;">🍠</div>
+                <div class="m3-recipe-content">
+                    <div class="day-label">Sunday · One-Pan</div>
+                    <h3 class="m3-recipe-title">Ground Turkey &amp; Sweet Potato Skillet</h3>
+                    <div class="m3-recipe-meta">
+                        <span class="m3-recipe-badge">5 WW Points</span>
+                        <span class="m3-recipe-badge" style="background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);">4 Servings</span>
+                        <span class="m3-recipe-time">⏱ Prep: 10 min · Cook: 25 min</span>
+                    </div>
+                    <div class="m3-recipe-details">
+                        <button class="m3-expand-btn" onclick="toggleDetails('details-r7', this)">
+                            <span>▼</span> View Ingredients &amp; Directions
+                        </button>
+                        <div id="details-r7" class="m3-expandable">
+                            <h4>Ingredients (4 servings)</h4>
+                            <ul>
+                                <li>1 lb 93% lean ground turkey</li>
+                                <li>2 medium sweet potatoes, peeled &amp; diced small (½-inch cubes)</li>
+                                <li>1 can (15 oz) black beans, drained &amp; rinsed</li>
+                                <li>1 bell pepper, diced</li>
+                                <li>1 small onion, diced</li>
+                                <li>2 cloves garlic, minced</li>
+                                <li>1 tsp olive oil</li>
+                                <li>1 tsp cumin</li>
+                                <li>1 tsp smoked paprika</li>
+                                <li>½ tsp chili powder</li>
+                                <li>½ tsp garlic powder</li>
+                                <li>Salt &amp; pepper to taste</li>
+                                <li>Fresh cilantro &amp; lime wedges for serving</li>
+                            </ul>
+                            <h4 style="margin-top:14px;">Directions</h4>
+                            <ol>
+                                <li>Heat olive oil in a large skillet over medium-high heat. Add diced sweet potatoes in a single layer. Cook 8–10 minutes, stirring occasionally, until tender and lightly browned. Transfer to a plate.</li>
+                                <li>Add onion and bell pepper to the same skillet. Sauté 3–4 minutes until softened.</li>
+                                <li>Add garlic and cook 30 seconds until fragrant.</li>
+                                <li>Push vegetables to the side. Add ground turkey; cook 5–6 minutes, breaking apart, until no longer pink.</li>
+                                <li>Stir everything together. Add spices and black beans. Mix well and cook 2–3 minutes until heated through.</li>
+                                <li>Return sweet potatoes to the skillet. Toss to combine. Taste and adjust seasoning.</li>
+                                <li>Serve topped with fresh cilantro and a squeeze of lime.</li>
+                            </ol>
+                            <div class="m3-point-calc">
+                                <strong>Point Breakdown (per serving):</strong><br>
+                                Ground turkey (4 oz): ~2 pts · Sweet potato (½ cup): ~2 pts · Black beans: 0 pts (ZeroPoint) · Bell pepper &amp; onion: 0 pts · Olive oil (¼ tsp/serving): ~0.5 pts · Spices: 0 pts<br>
+                                <strong>≈ 5 WW Points per serving</strong> · ~310 cal · 28g protein · 2g sat fat · 7g sugar
+                            </div>
+                        </div>
+                    </div>
+                    <div class="m3-recipe-footer">
+                        <div class="m3-recipe-source">Source: <a href="https://www.skinnytaste.com/ground-turkey-skillet-with-sweet-potatoes-and-black-bean/" target="_blank" rel="noopener">Skinnytaste.com ↗</a></div>
+                        <div class="m3-recipe-feedback">
+                            <span class="m3-feedback-label">Rate it:</span>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r7','like')" title="I liked this!" aria-label="Like recipe">👍</button>
+                            <button class="m3-feedback-btn" onclick="handleFeedback('r7','dislike')" title="I didn't like this" aria-label="Dislike recipe">👎</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /m3-grid -->
+    </div><!-- /recipes section -->
+
+    <!-- ════ SHOPPING LIST SECTION ════ -->
+    <div class="m3-section" id="shopping-section">
+        <h2 class="m3-section-title">🛒 Shopping List</h2>
+
+        <!-- Category Filter Chips -->
+        <div class="m3-chips" id="category-chips">
+            <button class="m3-chip selected" onclick="filterCategory('all', this)">All</button>
+            <button class="m3-chip" onclick="filterCategory('proteins', this)">Proteins</button>
+            <button class="m3-chip" onclick="filterCategory('produce', this)">Produce</button>
+            <button class="m3-chip" onclick="filterCategory('dairy', this)">Dairy</button>
+            <button class="m3-chip" onclick="filterCategory('pantry', this)">Pantry / Grains</button>
+            <button class="m3-chip" onclick="filterCategory('canned', this)">Canned Goods</button>
+            <button class="m3-chip" onclick="filterCategory('condiments', this)">Condiments</button>
         </div>
+
+        <!-- Empty state -->
+        <div id="shopping-empty" class="m3-empty-state">
+            ☝️ Select recipes above to generate your personalized shopping list!
+        </div>
+
+        <!-- Shopping List Items (hidden until recipes selected) -->
+        <div id="shopping-list" style="display:none;"></div>
+
+        <!-- ── Optional Staples ── -->
+        <div class="m3-staples-section" id="staples-section" style="display:none;">
+            <div class="m3-staples-title">📦 Optional Staples — Check Your Pantry First</div>
+            <p class="m3-staples-note">You may already have these at home. Check before shopping to save money!</p>
+            <div class="staples-grid" id="staples-list"></div>
+        </div>
+
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>All recipes sourced from <strong>Skinnytaste.com</strong> - Your guide to eating well, one recipe at a time.</p>
-        <p style="margin-top: 12px; opacity: 0.8;">Last updated: March 2026</p>
-    </footer>
+</main>
 
-    <script>
-        // Recipe data
-        const recipes = [
-            {
-                id: 1,
-                name: "Turkey Picadillo",
-                day: "Monday",
-                points: 4,
-                servings: 4,
-                prepTime: "5 min",
-                cookTime: "25 min",
-                image: "https://images.pexels.com/photos/1320917/pexels-photo-1320917.jpeg?auto=compress&cs=tinysrgb&w=600",
-                source: "https://www.skinnytaste.com/turkey-picadillo/",
-                ingredients: [
-                    "1.33 lb 93% lean ground turkey",
-                    "4 oz tomato sauce (1/2 can)",
-                    "1 tsp kosher salt",
-                    "1 tsp ground cumin",
-                    "2 small bay leaves",
-                    "2 tbsp green Spanish pitted olives, plus 2 tbsp brine",
-                    "1 medium tomato",
-                    "1/2 medium onion, finely chopped",
-                    "2 cloves garlic, minced",
-                    "2 tbsp red bell pepper, finely chopped",
-                    "2 tbsp fresh cilantro"
-                ],
-                directions: [
-                    "Brown the ground turkey on medium heat in a large sauté pan. Season with salt and pepper, break into small pieces.",
-                    "While turkey cooks, make the sofrito: chop onion, garlic, pepper, tomato and cilantro.",
-                    "Add sofrito to the meat and continue cooking on low heat.",
-                    "Add olives and 2 tbsp of brine, cumin, bay leaves, and salt.",
-                    "Add tomato sauce and 1/4 cup water, mix well.",
-                    "Reduce heat to low, simmer covered 15-20 minutes."
-                ],
-                shoppingItems: {
-                    "Proteins": ["1.33 lb 93% lean ground turkey"],
-                    "Canned Goods": ["4 oz tomato sauce (1/2 can)"],
-                    "Produce": ["1 medium tomato", "1/2 medium onion", "2 cloves garlic", "1 red bell pepper"],
-                    "Condiments": ["2 tbsp green Spanish pitted olives"],
-                    "Pantry": ["1 tsp kosher salt", "1 tsp ground cumin", "2 small bay leaves", "2 tbsp fresh cilantro"]
-                }
-            },
-            {
-                id: 2,
-                name: "Chicken Enchilada Soup",
-                day: "Tuesday",
-                points: 5,
-                servings: 6,
-                prepTime: "10 min",
-                cookTime: "4-6 hrs (slow cooker)",
-                image: "https://images.pexels.com/photos/36101433/pexels-photo-36101433.jpeg?auto=compress&cs=tinysrgb&w=600",
-                source: "https://www.skinnytaste.com/crock-pot-chicken-enchilada-soup/",
-                ingredients: [
-                    "2 tsp olive oil",
-                    "1/2 cup onion, chopped",
-                    "3 cloves garlic, minced",
-                    "3 cups low sodium chicken broth",
-                    "8 oz can tomato sauce",
-                    "1-2 tsp chipotle chili in adobo sauce",
-                    "1/4 cup fresh cilantro",
-                    "15 oz can black beans, rinsed and drained",
-                    "14.5 oz can petite diced tomatoes",
-                    "2 cups frozen corn",
-                    "1 tsp cumin",
-                    "1/2 tsp dried oregano",
-                    "2 skinless chicken breasts, 16 oz total",
-                    "3/4 cup shredded part skim cheddar cheese",
-                    "1/4 cup scallions",
-                    "4 oz avocado",
-                    "6 tbsp reduced fat sour cream (optional)"
-                ],
-                directions: [
-                    "Heat oil in a saucepan over medium-low heat. Add onion and garlic, sauté until soft, 3-4 min.",
-                    "Add chicken broth, tomato sauce, chipotle adobo and bring to a boil. Add cilantro, remove from heat.",
-                    "Pour into crock pot. Add drained beans, diced tomatoes, corn, cumin, oregano and stir.",
-                    "Add chicken breasts. Cover and cook on LOW for 4-6 hours.",
-                    "Remove chicken and shred with two forks. Add back to soup.",
-                    "Adjust salt and cumin to taste. Top with cheese, avocado, scallions and cilantro."
-                ],
-                shoppingItems: {
-                    "Proteins": ["2 skinless chicken breasts (16 oz)"],
-                    "Produce": ["1/2 cup onion", "3 cloves garlic", "1/4 cup fresh cilantro", "1/4 cup scallions", "4 oz avocado"],
-                    "Dairy": ["3/4 cup shredded part skim cheddar cheese", "6 tbsp reduced fat sour cream (optional)"],
-                    "Canned Goods": ["8 oz can tomato sauce", "15 oz can black beans", "14.5 oz can petite diced tomatoes"],
-                    "Pantry": ["2 tsp olive oil", "3 cups low sodium chicken broth", "1-2 tsp chipotle chili in adobo sauce", "2 cups frozen corn", "1 tsp cumin", "1/2 tsp dried oregano"]
-                }
-            },
-            {
-                id: 3,
-                name: "Asian Chicken Lettuce Wraps",
-                day: "Wednesday",
-                points: 3,
-                servings: 4,
-                prepTime: "10 min",
-                cookTime: "15 min",
-                image: "https://images.pexels.com/photos/29535640/pexels-photo-29535640.jpeg?auto=compress&cs=tinysrgb&w=600",
-                source: "https://www.skinnytaste.com/asian-chicken-lettuce-wraps/",
-                ingredients: [
-                    "16 oz skinless boneless chicken thighs, ground",
-                    "1/2 cup water chestnuts, chopped fine",
-                    "1/2 cup dried shiitake mushrooms",
-                    "2 tbsp reduced sodium soy sauce",
-                    "1/2 tsp dark soy sauce",
-                    "1 tsp oyster sauce",
-                    "3 tsp sesame oil",
-                    "2 tbsp rice wine or dry sherry",
-                    "1 tsp sugar",
-                    "White pepper to taste",
-                    "4 cloves garlic, finely chopped",
-                    "12 iceberg lettuce leaves",
-                    "4 tbsp diced scallions",
-                    "8 tbsp hoisin sauce",
-                    "1 tsp chili sauce (Sriracha)",
-                    "2 tbsp warm water"
-                ],
-                directions: [
-                    "Soak mushrooms in hot water to soften. Remove stems and chop fine.",
-                    "Combine soy sauces, oyster sauce, 1 tsp sesame oil, rice wine, sugar, pepper in a bowl.",
-                    "Combine ground chicken, mushrooms and water chestnuts. Pour marinade over, toss. Let sit 15 min.",
-                    "Mix hoisin dipping sauce ingredients: 8 tbsp hoisin, 1 tsp chili sauce, 2 tbsp warm water.",
-                    "Heat remaining sesame oil in a wok over medium-high. Add garlic, cook 10 seconds.",
-                    "Add chicken mixture, stir fry 4-5 minutes until browned.",
-                    "Spoon 1/4 cup chicken into each lettuce leaf. Top with scallions and dipping sauce."
-                ],
-                shoppingItems: {
-                    "Proteins": ["16 oz skinless boneless chicken thighs, ground"],
-                    "Produce": ["1/2 cup water chestnuts", "1/2 cup dried shiitake mushrooms", "4 cloves garlic", "12 iceberg lettuce leaves", "4 tbsp scallions"],
-                    "Pantry": ["2 tbsp reduced sodium soy sauce", "1/2 tsp dark soy sauce", "1 tsp oyster sauce", "3 tsp sesame oil", "2 tbsp rice wine or dry sherry", "1 tsp sugar", "White pepper", "8 tbsp hoisin sauce", "1 tsp chili sauce (Sriracha)"]
-                }
-            },
-            {
-                id: 4,
-                name: "Grilled Chicken Bruschetta",
-                day: "Thursday",
-                points: 5,
-                servings: 4,
-                prepTime: "5 min",
-                cookTime: "10 min",
-                image: "https://images.pexels.com/photos/32383594/pexels-photo-32383594.jpeg?auto=compress&cs=tinysrgb&w=600",
-                source: "https://www.skinnytaste.com/grilled-chicken-bruschetta/",
-                ingredients: [
-                    "3 medium vine ripe tomatoes",
-                    "2 small cloves garlic, minced",
-                    "1/4 cup chopped red onion",
-                    "2 tbsp fresh basil leaves, chopped",
-                    "1 tbsp extra virgin olive oil",
-                    "1 tbsp balsamic vinegar",
-                    "Kosher salt and fresh cracked pepper",
-                    "3 oz part skim mozzarella, diced",
-                    "1.25 lbs thin sliced chicken cutlets (8 pieces)"
-                ],
-                directions: [
-                    "Combine onion, olive oil, balsamic, 1/4 tsp kosher salt and pepper. Set aside.",
-                    "Chop tomatoes, combine with garlic, basil, onion-balsamic mixture. Add salt and pepper.",
-                    "Let sit at least 10 minutes. Toss in cheese when ready to serve.",
-                    "Season chicken with salt and pepper.",
-                    "Preheat grill to medium-high. Oil grates.",
-                    "Grill chicken 2 min per side. Set on platter, top with bruschetta and serve."
-                ],
-                shoppingItems: {
-                    "Proteins": ["1.25 lbs thin sliced chicken cutlets (8 pieces)"],
-                    "Produce": ["3 medium vine ripe tomatoes", "2 small cloves garlic", "1/4 cup red onion", "2 tbsp fresh basil leaves"],
-                    "Dairy": ["3 oz part skim mozzarella"],
-                    "Pantry": ["1 tbsp extra virgin olive oil", "1 tbsp balsamic vinegar", "Kosher salt", "Fresh cracked pepper"]
-                }
-            },
-            {
-                id: 5,
-                name: "Ground Turkey Skillet with Zucchini",
-                day: "Friday",
-                points: 4,
-                servings: 4,
-                prepTime: "10 min",
-                cookTime: "15 min",
-                image: "https://images.pexels.com/photos/4409307/pexels-photo-4409307.jpeg?auto=compress&cs=tinysrgb&w=600",
-                source: "https://www.skinnytaste.com/ground-turkey-skillet-with-zucchini-corn-black-beans-and-tomato/",
-                ingredients: [
-                    "14 oz zucchini (2 medium), quartered and sliced 3/4 inch",
-                    "1 lb 93% lean ground turkey",
-                    "1/4 cup chopped onion",
-                    "1 tbsp tomato paste",
-                    "3/4 cup canned black beans, rinsed and drained",
-                    "3/4 cup corn kernels, fresh or frozen",
-                    "1 large diced tomato",
-                    "1 jalapeño, diced",
-                    "1 clove garlic, minced",
-                    "2 tbsp chopped cilantro",
-                    "1 1/4 tsp cumin",
-                    "1 1/4 tsp kosher salt",
-                    "1/4 cup water",
-                    "Lime wedges"
-                ],
-                directions: [
-                    "Spray a large skillet over high heat. Brown turkey with 1 tsp salt and 1 tsp cumin, about 5 minutes.",
-                    "Push meat to side, add onion and tomato paste, cook 1 minute.",
-                    "Add black beans, corn, tomato, jalapeño, garlic, cilantro, and 1/4 cup water.",
-                    "Add zucchini, remaining salt and cumin. Cover and cook low 4-5 minutes.",
-                    "Serve with lime wedges and cilantro."
-                ],
-                shoppingItems: {
-                    "Proteins": ["1 lb 93% lean ground turkey"],
-                    "Produce": ["14 oz zucchini (2 medium)", "1/4 cup onion", "1 large tomato", "1 jalapeño", "1 clove garlic", "2 tbsp fresh cilantro", "Lime"],
-                    "Canned Goods": ["3/4 cup canned black beans"],
-                    "Pantry": ["1 tbsp tomato paste", "3/4 cup corn kernels", "1 1/4 tsp cumin", "1 1/4 tsp kosher salt"]
-                }
-            },
-            {
-                id: 6,
-                name: "Chicken Fajitas",
-                day: "Saturday",
-                points: 5,
-                servings: 4,
-                prepTime: "10 min",
-                cookTime: "30 min",
-                image: "https://images.pexels.com/photos/33332968/pexels-photo-33332968.jpeg?auto=compress&cs=tinysrgb&w=600",
-                source: "https://www.skinnytaste.com/chicken-fajitas-45-pts/",
-                ingredients: [
-                    "16 oz boneless skinless chicken breasts",
-                    "1 red bell pepper, cut into strips",
-                    "1 green or poblano pepper, cut into strips",
-                    "1 medium onion, cut into strips",
-                    "3 tbsp lime juice",
-                    "1 tsp ground cumin",
-                    "1 tsp garlic powder",
-                    "Pinch ancho or Mexican chili powder",
-                    "Salt and pepper",
-                    "2 tsp olive oil",
-                    "8 reduced-carb whole wheat flour tortillas",
-                    "1/2 cup reduced fat shredded Mexican cheese",
-                    "Reduced fat sour cream (optional)"
-                ],
-                directions: [
-                    "Marinate chicken with lime juice, chili powder, salt, pepper, garlic powder, and cumin.",
-                    "Season vegetables with salt and pepper, toss with olive oil.",
-                    "Cook veggies in a skillet over medium heat 15-18 min covered until soft.",
-                    "Grill or pan-cook chicken 8 minutes per side until cooked through.",
-                    "Slice chicken into strips. Combine with peppers and onions.",
-                    "Serve with warmed tortillas, cheese and toppings."
-                ],
-                shoppingItems: {
-                    "Proteins": ["16 oz boneless skinless chicken breasts"],
-                    "Produce": ["1 red bell pepper", "1 green or poblano pepper", "1 medium onion", "Lime juice"],
-                    "Dairy": ["1/2 cup reduced fat shredded Mexican cheese", "Reduced fat sour cream (optional)"],
-                    "Pantry": ["8 reduced-carb whole wheat flour tortillas", "1 tsp ground cumin", "1 tsp garlic powder", "Ancho or Mexican chili powder", "Salt and pepper", "2 tsp olive oil"]
-                }
-            },
-            {
-                id: 7,
-                name: "Balsamic Chicken with Roasted Vegetables",
-                day: "Sunday",
-                points: 5,
-                servings: 4,
-                prepTime: "10 min",
-                cookTime: "25 min",
-                image: "https://images.pexels.com/photos/3688430/pexels-photo-3688430.jpeg?auto=compress&cs=tinysrgb&w=600",
-                source: "https://www.skinnytaste.com/balsamic-chicken-with-roasted/",
-                ingredients: [
-                    "8 boneless skinless chicken thighs (4 oz each), trimmed",
-                    "1 tsp kosher salt",
-                    "Fresh black pepper",
-                    "10 medium asparagus, ends trimmed, cut in half",
-                    "2 red bell peppers, sliced into strips",
-                    "1 red onion, chopped in large chunks",
-                    "1/2 cup carrots, sliced in half, cut into 3-inch pieces",
-                    "5 oz sliced mushrooms",
-                    "1/4 cup plus 1 tbsp balsamic vinegar",
-                    "2 tbsp extra virgin olive oil",
-                    "2 cloves garlic, smashed and chopped",
-                    "1/2 tsp sugar",
-                    "1 1/2 tbsp fresh rosemary",
-                    "1/2 tbsp dried oregano or thyme",
-                    "2 leaves fresh sage, chopped",
-                    "Cooking spray"
-                ],
-                directions: [
-                    "Preheat oven to 425°F.",
-                    "Season chicken with salt and pepper. Spray 2 baking sheets with oil.",
-                    "Combine all ingredients in a large bowl, mix well with hands.",
-                    "Arrange on baking sheets in a single layer. Keep vegetables apart from chicken.",
-                    "Bake 20-25 minutes, rotating pans, until chicken is cooked and veggies are tender."
-                ],
-                shoppingItems: {
-                    "Proteins": ["8 boneless skinless chicken thighs (4 oz each)"],
-                    "Produce": ["10 medium asparagus", "2 red bell peppers", "1 red onion", "1/2 cup carrots", "5 oz mushrooms", "2 cloves garlic", "1 1/2 tbsp fresh rosemary", "2 leaves fresh sage"],
-                    "Pantry": ["1 tsp kosher salt", "Fresh black pepper", "1/4 cup plus 1 tbsp balsamic vinegar", "2 tbsp extra virgin olive oil", "1/2 tsp sugar", "1/2 tbsp dried oregano or thyme", "Cooking spray"]
-                }
-            }
-        ];
+<!-- ════════════════════════ FOOTER ════════════════════════ -->
+<footer class="m3-footer">
+    <p>🌿 <strong>ashley's NutriPoint</strong> · Week of April 7–13, 2026</p>
+    <p style="margin-top:6px;">Always verify WW Points in your personal WW app — individual plans may vary. Stay hydrated and keep going, Ashley! You're doing amazing! 💪</p>
+</footer>
 
-        // Staples data
-        const staples = [
-            "Kosher salt",
-            "Black pepper",
-            "Cooking spray",
-            "Olive oil",
-            "Extra virgin olive oil",
-            "Ground cumin",
-            "Dried oregano",
-            "Garlic powder",
-            "Sesame oil",
-            "Balsamic vinegar",
-            "Sugar",
-            "Bay leaves",
-            "Fresh rosemary",
-            "Fresh basil"
-        ];
-
-        // State management
-        let selectedRecipes = new Set();
-        let checkedItems = new Set();
-        let feedback = {};
-
-        // Initialize
-        function init() {
-            renderRecipeCards();
-            renderStaplesSection();
-            attachEventListeners();
+<!-- ════════════════════════ JAVASCRIPT ════════════════════════ -->
+<script>
+// ── Recipe Data ──────────────────────────────────────────────
+const RECIPES = {
+    r1: {
+        name: "Slow Cooker Chicken Enchilada Soup",
+        staples: ["cumin","garlic powder","chili powder","salt","pepper","low-sodium chicken broth (2 cups)"],
+        ingredients: {
+            proteins: [{ name: "boneless skinless chicken breasts", qty: "1½ lbs" }],
+            canned: [
+                { name: "black beans (15 oz can)", qty: "1 can" },
+                { name: "whole-kernel corn (15 oz can)", qty: "1 can" },
+                { name: "Rotel diced tomatoes with green chiles (10 oz)", qty: "1 can" },
+                { name: "red enchilada sauce (10 oz)", qty: "1 can" },
+                { name: "low-sodium chicken broth (32 oz carton)", qty: "1 carton" }
+            ],
+            produce: [
+                { name: "lime", qty: "1" },
+                { name: "fresh cilantro", qty: "1 bunch" }
+            ],
+            dairy: [
+                { name: "plain non-fat Greek yogurt (optional topping)", qty: "1 container" }
+            ]
         }
-
-        // Render recipe cards
-        function renderRecipeCards() {
-            const grid = document.getElementById('recipe-grid');
-            grid.innerHTML = recipes.map(recipe => `
-                <div class="recipe-card" id="recipe-${recipe.id}">
-                    <div class="recipe-image-container">
-                        <img src="${recipe.image}" alt="${recipe.name}" class="recipe-image" referrerpolicy="no-referrer" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23e0e0e0%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2220%22 fill=%22%23999%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3ERecipe Image%3C/text%3E%3C/svg%3E'">
-                        <input type="checkbox" class="recipe-checkbox" id="recipe-checkbox-${recipe.id}" data-recipe-id="${recipe.id}">
-                    </div>
-                    <div class="recipe-card-content">
-                        <div class="recipe-header">
-                            <div class="recipe-title">
-                                <div class="recipe-day">${recipe.day}</div>
-                                <div class="recipe-name">${recipe.name}</div>
-                            </div>
-                        </div>
-                        <div class="recipe-badges">
-                            <div class="badge points">${recipe.points} pts</div>
-                            <div class="badge">${recipe.servings} servings</div>
-                        </div>
-                        <div class="recipe-times">
-                            <div class="time-item">⏱️ Prep: ${recipe.prepTime}</div>
-                            <div class="time-item">🍳 Cook: ${recipe.cookTime}</div>
-                        </div>
-
-                        <div class="collapsible-section">
-                            <button class="collapsible-header" onclick="toggleCollapsible(event)">
-                                <span>📝 Ingredients</span>
-                                <span class="collapsible-toggle">▼</span>
-                            </button>
-                            <div class="collapsible-content">
-                                <ul class="ingredients-list">
-                                    ${recipe.ingredients.map(ing => `<li>${ing}</li>`).join('')}
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="collapsible-section">
-                            <button class="collapsible-header" onclick="toggleCollapsible(event)">
-                                <span>📖 Directions</span>
-                                <span class="collapsible-toggle">▼</span>
-                            </button>
-                            <div class="collapsible-content">
-                                <ol class="directions-list">
-                                    ${recipe.directions.map((dir, idx) => `<li data-step="${idx + 1}">${dir}</li>`).join('')}
-                                </ol>
-                            </div>
-                        </div>
-
-                        <div class="recipe-actions">
-                            <div class="recipe-source">
-                                <a href="${recipe.source}" target="_blank" class="source-link">View on Skinnytaste →</a>
-                            </div>
-                            <div class="feedback-buttons">
-                                <button class="feedback-btn" id="thumbs-up-${recipe.id}" title="I like this" onclick="toggleFeedback(${recipe.id}, 'up')">👍</button>
-                                <button class="feedback-btn" id="thumbs-down-${recipe.id}" title="I don't like this" onclick="toggleFeedback(${recipe.id}, 'down')">👎</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+    },
+    r2: {
+        name: "Ground Turkey Taco Skillet",
+        staples: ["taco seasoning","salt","pepper"],
+        ingredients: {
+            proteins: [{ name: "93% lean ground turkey", qty: "1 lb" }],
+            canned: [
+                { name: "pinto beans (15 oz can)", qty: "1 can" }
+            ],
+            produce: [
+                { name: "lime", qty: "1" },
+                { name: "fresh cilantro (if not already purchased)", qty: "—" }
+            ],
+            condiments: [
+                { name: "salsa", qty: "1 cup (8 oz jar)" },
+                { name: "frozen corn", qty: "1 cup" }
+            ]
         }
-
-        // Render staples section
-        function renderStaplesSection() {
-            const stapesList = document.getElementById('staples-list');
-            stapesList.innerHTML = staples.map(staple => `
-                <div class="shopping-item">
-                    <input type="checkbox" class="shopping-item-checkbox" data-staple="${staple}">
-                    <span class="item-name">${staple}</span>
-                    <button class="walmart-btn" onclick="searchWalmart('${staple}')">Search Walmart</button>
-                </div>
-            `).join('');
+    },
+    r3: {
+        name: "Sheet Pan Chicken Fajitas",
+        staples: ["cumin","chili powder","garlic powder","smoked paprika","onion powder","salt","pepper","olive oil"],
+        ingredients: {
+            proteins: [{ name: "boneless skinless chicken breasts", qty: "1½ lbs" }],
+            produce: [
+                { name: "bell peppers — red, yellow, orange (3 count)", qty: "3" },
+                { name: "red onion (large)", qty: "1 large" },
+                { name: "lime", qty: "1" }
+            ]
         }
-
-        // Toggle collapsible sections
-        function toggleCollapsible(event) {
-            const button = event.target.closest('.collapsible-header');
-            const content = button.nextElementSibling;
-            const toggle = button.querySelector('.collapsible-toggle');
-
-            content.classList.toggle('open');
-            toggle.style.transform = content.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+    },
+    r4: {
+        name: "Lightened-Up Chicken Parmesan",
+        staples: ["Italian seasoning","salt","pepper","olive oil spray"],
+        ingredients: {
+            proteins: [{ name: "boneless skinless chicken breasts (4 oz each)", qty: "4 pieces (~1 lb)" }],
+            pantry: [
+                { name: "Italian-seasoned breadcrumbs", qty: "½ cup" }
+            ],
+            dairy: [
+                { name: "grated Parmesan cheese", qty: "2 tbsp" },
+                { name: "part-skim shredded mozzarella cheese", qty: "¼ cup" },
+                { name: "egg whites (or 1 whole egg)", qty: "2 egg whites" }
+            ],
+            condiments: [
+                { name: "low-sugar marinara sauce", qty: "1 cup (8 oz)" }
+            ]
         }
-
-        // Attach event listeners
-        function attachEventListeners() {
-            // Recipe checkboxes
-            document.querySelectorAll('.recipe-checkbox').forEach(checkbox => {
-                checkbox.addEventListener('change', handleRecipeToggle);
-            });
-
-            // Staples toggle
-            document.getElementById('staples-toggle').addEventListener('click', toggleStaplesSection);
-
-            // Shopping item checkboxes
-            document.addEventListener('change', (e) => {
-                if (e.target.classList.contains('shopping-item-checkbox')) {
-                    handleItemToggle(e.target);
-                }
-            });
+    },
+    r5: {
+        name: "Turkey & Veggie Stuffed Bell Peppers",
+        staples: ["Italian seasoning","garlic powder","onion powder","salt","pepper"],
+        ingredients: {
+            proteins: [{ name: "93% lean ground turkey", qty: "1 lb" }],
+            produce: [
+                { name: "bell peppers (large, any color)", qty: "4 large" }
+            ],
+            pantry: [
+                { name: "white rice (dry)", qty: "½ cup" }
+            ],
+            canned: [
+                { name: "fire-roasted diced tomatoes (14.5 oz)", qty: "1 can" }
+            ],
+            dairy: [
+                { name: "reduced-fat shredded mozzarella cheese", qty: "¼ cup" }
+            ],
+            condiments: [
+                { name: "low-sugar marinara sauce", qty: "1 cup (8 oz)" }
+            ]
         }
-
-        // Toggle Select All / Deselect All
-        function toggleSelectAll() {
-            const allSelected = selectedRecipes.size === recipes.length;
-            const checkboxes = document.querySelectorAll('.recipe-checkbox');
-            const btn = document.getElementById('select-all-btn');
-
-            if (allSelected) {
-                // Deselect all
-                checkboxes.forEach(cb => {
-                    cb.checked = false;
-                    const recipeId = parseInt(cb.dataset.recipeId);
-                    selectedRecipes.delete(recipeId);
-                    const card = document.getElementById(`recipe-${recipeId}`);
-                    if (card) card.classList.remove('selected');
-                });
-                btn.innerHTML = '<span class="btn-icon">☑</span> Select All';
-                btn.classList.remove('all-selected');
-            } else {
-                // Select all
-                checkboxes.forEach(cb => {
-                    cb.checked = true;
-                    const recipeId = parseInt(cb.dataset.recipeId);
-                    selectedRecipes.add(recipeId);
-                    const card = document.getElementById(`recipe-${recipeId}`);
-                    if (card) card.classList.add('selected');
-                });
-                btn.innerHTML = '<span class="btn-icon">☐</span> Deselect All';
-                btn.classList.add('all-selected');
-            }
-
-            updateShoppingList();
-            updateStats();
+    },
+    r6: {
+        name: "Garlic Chicken & Zucchini Skillet",
+        staples: ["Italian seasoning","red pepper flakes","salt","pepper","olive oil","garlic (4 cloves)"],
+        ingredients: {
+            proteins: [{ name: "boneless skinless chicken breasts", qty: "1½ lbs" }],
+            produce: [
+                { name: "zucchini (medium)", qty: "3" },
+                { name: "cherry tomatoes", qty: "1 cup (1 pint)" },
+                { name: "fresh basil", qty: "1 bunch" }
+            ],
+            dairy: [
+                { name: "grated Parmesan cheese (if not already purchased)", qty: "—" }
+            ]
         }
-
-        // Update Select All button state when individual recipes are toggled
-        function updateSelectAllButton() {
-            const btn = document.getElementById('select-all-btn');
-            if (selectedRecipes.size === recipes.length) {
-                btn.innerHTML = '<span class="btn-icon">☐</span> Deselect All';
-                btn.classList.add('all-selected');
-            } else {
-                btn.innerHTML = '<span class="btn-icon">☑</span> Select All';
-                btn.classList.remove('all-selected');
-            }
+    },
+    r7: {
+        name: "Ground Turkey & Sweet Potato Skillet",
+        staples: ["cumin","smoked paprika","chili powder","garlic powder","salt","pepper","olive oil","garlic (2 cloves)"],
+        ingredients: {
+            proteins: [{ name: "93% lean ground turkey", qty: "1 lb" }],
+            produce: [
+                { name: "sweet potatoes (medium)", qty: "2" },
+                { name: "bell pepper (any color)", qty: "1" },
+                { name: "small onion", qty: "1" },
+                { name: "lime (if not already purchased)", qty: "—" },
+                { name: "fresh cilantro (if not already purchased)", qty: "—" }
+            ],
+            canned: [
+                { name: "black beans (15 oz can)", qty: "1 can" }
+            ]
         }
+    }
+};
 
-        // Handle recipe toggle
-        function handleRecipeToggle(event) {
-            const recipeId = parseInt(event.target.dataset.recipeId);
-            const card = document.getElementById(`recipe-${recipeId}`);
+// Category display names
+const CATEGORY_NAMES = {
+    proteins: "🥩 Proteins",
+    produce: "🥦 Produce",
+    dairy: "🧀 Dairy",
+    pantry: "🌾 Pantry / Grains",
+    canned: "🥫 Canned Goods",
+    condiments: "🫙 Condiments & Frozen"
+};
 
-            if (event.target.checked) {
-                selectedRecipes.add(recipeId);
-                card.classList.add('selected');
-            } else {
-                selectedRecipes.delete(recipeId);
-                card.classList.remove('selected');
-            }
+// ── State ─────────────────────────────────────────────────────
+const selectedRecipes = new Set();
+let currentCategory = 'all';
 
-            updateShoppingList();
-            updateStats();
-            updateSelectAllButton();
-        }
+// ── Select All / Deselect All ────────────────────────────────
+function toggleSelectAll(btn) {
+    const allChecked = selectedRecipes.size === Object.keys(RECIPES).length;
+    document.querySelectorAll('.m3-checkbox[data-recipe-id]').forEach(cb => {
+        cb.checked = !allChecked;
+        handleRecipeSelection(cb);
+    });
+    btn.textContent = allChecked ? '✅ Add All Recipes' : '❌ Remove All';
+}
 
-        // Update shopping list
-        function updateShoppingList() {
-            const allItems = {};
-            const categoryOrder = ["Proteins", "Produce", "Dairy", "Canned Goods", "Pantry", "Condiments"];
+// ── Recipe Selection ──────────────────────────────────────────
+function handleRecipeSelection(checkbox) {
+    const id = checkbox.dataset.recipeId;
+    const card = document.getElementById('card-' + id);
+    if (checkbox.checked) {
+        selectedRecipes.add(id);
+        card.classList.add('selected');
+    } else {
+        selectedRecipes.delete(id);
+        card.classList.remove('selected');
+    }
+    renderShoppingList();
+    updateStats();
+}
 
-            selectedRecipes.forEach(recipeId => {
-                const recipe = recipes.find(r => r.id === recipeId);
-                if (recipe && recipe.shoppingItems) {
-                    Object.entries(recipe.shoppingItems).forEach(([category, items]) => {
-                        if (!allItems[category]) {
-                            allItems[category] = [];
-                        }
-                        allItems[category].push(...items);
-                    });
-                }
-            });
+// ── Shopping List Render ──────────────────────────────────────
+function renderShoppingList() {
+    const container = document.getElementById('shopping-list');
+    const emptyEl = document.getElementById('shopping-empty');
+    const staplesSection = document.getElementById('staples-section');
 
-            // Consolidate duplicates
-            const consolidatedItems = {};
-            Object.entries(allItems).forEach(([category, items]) => {
-                consolidatedItems[category] = [...new Set(items)];
-            });
+    if (selectedRecipes.size === 0) {
+        container.style.display = 'none';
+        emptyEl.style.display = 'block';
+        staplesSection.style.display = 'none';
+        return;
+    }
 
-            // Render shopping list
-            const content = document.getElementById('shopping-list-content');
-            if (Object.keys(consolidatedItems).length === 0) {
-                content.innerHTML = `
-                    <div class="empty-state">
-                        <div class="empty-state-icon">📝</div>
-                        <p>Select recipes above to generate your shopping list</p>
-                    </div>
-                `;
-            } else {
-                let html = '';
-                categoryOrder.forEach(category => {
-                    if (consolidatedItems[category]) {
-                        html += `
-                            <div class="shopping-category">
-                                <div class="category-title">${category}</div>
-                                ${consolidatedItems[category].map((item, idx) => `
-                                    <div class="shopping-item ${checkedItems.has(`${category}-${idx}`) ? 'checked' : ''}">
-                                        <input type="checkbox" class="shopping-item-checkbox" data-category="${category}" data-index="${idx}" ${checkedItems.has(`${category}-${idx}`) ? 'checked' : ''}>
-                                        <span class="item-name">${item}</span>
-                                        <button class="walmart-btn" onclick="searchWalmart('${item.replace(/'/g, "\\'")}')">Search Walmart</button>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        `;
-                    }
-                });
-                content.innerHTML = html;
-            }
+    emptyEl.style.display = 'none';
+    container.style.display = 'block';
+    staplesSection.style.display = 'block';
 
-            updateStats();
-        }
+    // Collect all ingredients & staples
+    const consolidated = {}; // category -> { itemKey -> { name, qty } }
+    const staplesSet = new Set();
 
-        // Handle item toggle
-        function handleItemToggle(checkbox) {
-            const category = checkbox.dataset.category;
-            const index = checkbox.dataset.index;
-            const key = `${category}-${index}`;
-
-            if (checkbox.checked) {
-                checkedItems.add(key);
-                checkbox.closest('.shopping-item').classList.add('checked');
-            } else {
-                checkedItems.delete(key);
-                checkbox.closest('.shopping-item').classList.remove('checked');
-            }
-
-            updateStats();
-        }
-
-        // Update stats
-        function updateStats() {
-            document.getElementById('recipe-count').textContent = selectedRecipes.size;
-
-            const allItems = {};
-            selectedRecipes.forEach(recipeId => {
-                const recipe = recipes.find(r => r.id === recipeId);
-                if (recipe && recipe.shoppingItems) {
-                    Object.entries(recipe.shoppingItems).forEach(([category, items]) => {
-                        if (!allItems[category]) {
-                            allItems[category] = [];
-                        }
-                        allItems[category].push(...items);
-                    });
-                }
-            });
-
-            const uniqueItems = new Set();
-            Object.values(allItems).forEach(items => {
-                items.forEach(item => uniqueItems.add(item));
-            });
-
-            document.getElementById('item-count').textContent = uniqueItems.size;
-            document.getElementById('checked-count').textContent = checkedItems.size;
-        }
-
-        // Toggle staples section
-        function toggleStaplesSection() {
-            const toggle = document.getElementById('staples-toggle');
-            const content = document.getElementById('staples-content');
-            const icon = document.getElementById('staples-toggle-icon');
-
-            content.classList.toggle('open');
-            toggle.classList.toggle('open');
-            icon.style.transform = content.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
-        }
-
-        // Search Walmart
-        function searchWalmart(itemName) {
-            const url = `https://www.walmart.com/search?q=${itemName.replace(/\s+/g, '+')}`;
-            window.open(url, '_blank');
-        }
-
-        // Toggle feedback
-        function toggleFeedback(recipeId, type) {
-            const upBtn = document.getElementById(`thumbs-up-${recipeId}`);
-            const downBtn = document.getElementById(`thumbs-down-${recipeId}`);
-
-            if (!feedback[recipeId]) {
-                feedback[recipeId] = null;
-            }
-
-            if (feedback[recipeId] === type) {
-                feedback[recipeId] = null;
-                upBtn.classList.remove('active');
-                downBtn.classList.remove('active');
-            } else {
-                feedback[recipeId] = type;
-                if (type === 'up') {
-                    upBtn.classList.add('active');
-                    downBtn.classList.remove('active');
+    selectedRecipes.forEach(id => {
+        const recipe = RECIPES[id];
+        if (!recipe) return;
+        // Staples
+        recipe.staples.forEach(s => staplesSet.add(s));
+        // Ingredients
+        Object.entries(recipe.ingredients || {}).forEach(([cat, items]) => {
+            if (!consolidated[cat]) consolidated[cat] = {};
+            items.forEach(item => {
+                const key = item.name.toLowerCase().replace(/\s*\(.*?\)\s*/g, '').trim();
+                if (!consolidated[cat][key]) {
+                    consolidated[cat][key] = { name: item.name, qty: item.qty };
                 } else {
-                    downBtn.classList.add('active');
-                    upBtn.classList.remove('active');
+                    // Already in list — keep the entry (consolidation note)
+                    if (item.qty && item.qty !== '—' && !consolidated[cat][key].qty.includes('+')) {
+                        // Mark as multiple recipes need it
+                        if (consolidated[cat][key].qty !== item.qty && item.qty !== '—') {
+                            consolidated[cat][key].qty += ' (check qty)';
+                        }
+                    }
                 }
-            }
-        }
+            });
+        });
+    });
 
-        // Initialize on page load
-        document.addEventListener('DOMContentLoaded', init);
-    </script>
+    // Render categories
+    const categories = ['proteins', 'produce', 'dairy', 'pantry', 'canned', 'condiments'];
+    let html = '';
+    let totalItems = 0;
+
+    categories.forEach(cat => {
+        if (!consolidated[cat] || Object.keys(consolidated[cat]).length === 0) return;
+        const items = Object.values(consolidated[cat]);
+        const shouldShow = currentCategory === 'all' || currentCategory === cat;
+        totalItems += items.length;
+
+        html += `<div class="category-block" data-category="${cat}" ${shouldShow ? '' : 'style="display:none"'}>
+            <div class="category-title">${CATEGORY_NAMES[cat] || cat}</div>
+            <div class="category-items">`;
+
+        items.forEach((item, idx) => {
+            const itemId = `item-${cat}-${idx}`;
+            const walmartQ = encodeWalmart(item.name);
+            html += `
+                <div class="m3-list-item" id="row-${itemId}">
+                    <input type="checkbox" class="m3-checkbox" id="${itemId}" onchange="handleItemCheck(this, 'row-${itemId}')" aria-label="${item.name}">
+                    <label class="m3-list-item-label" for="${itemId}">${item.name}</label>
+                    <span class="m3-list-item-qty">${item.qty || ''}</span>
+                    <a class="m3-walmart-btn" href="https://www.walmart.com/search?q=${walmartQ}" target="_blank" rel="noopener" aria-label="Search ${item.name} on Walmart">🛒 Walmart</a>
+                </div>`;
+        });
+
+        html += `</div></div>`;
+    });
+
+    container.innerHTML = html;
+
+    // Render staples
+    const staplesListEl = document.getElementById('staples-list');
+    let staplesHtml = '';
+    staplesSet.forEach(s => {
+        staplesHtml += `<div class="staple-item"><span>✓</span><span>${s}</span></div>`;
+    });
+    staplesListEl.innerHTML = staplesHtml || '<div style="color:var(--md-sys-color-outline);font-size:14px;">No special staples needed.</div>';
+
+    document.getElementById('stat-items').textContent = totalItems;
+    updateCheckedCount();
+}
+
+function encodeWalmart(name) {
+    // Use + for spaces per Walmart format
+    return name.replace(/\s*\(.*?\)\s*/g,'').trim().replace(/[^a-zA-Z0-9 ]/g,'').replace(/\s+/g,'+');
+}
+
+// ── Item checkbox check ──────────────────────────────────────
+function handleItemCheck(checkbox, rowId) {
+    const row = document.getElementById(rowId);
+    if (checkbox.checked) {
+        row.classList.add('item-checked');
+    } else {
+        row.classList.remove('item-checked');
+    }
+    updateCheckedCount();
+}
+
+// ── Category Filter ──────────────────────────────────────────
+function filterCategory(cat, btn) {
+    currentCategory = cat;
+    document.querySelectorAll('.m3-chip').forEach(c => c.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.querySelectorAll('.category-block').forEach(block => {
+        if (cat === 'all' || block.dataset.category === cat) {
+            block.style.display = '';
+        } else {
+            block.style.display = 'none';
+        }
+    });
+}
+
+// ── Feedback ─────────────────────────────────────────────────
+function handleFeedback(recipeId, type) {
+    const card = document.getElementById('card-' + recipeId);
+    if (!card) return;
+    const buttons = card.querySelectorAll('.m3-feedback-btn');
+    buttons.forEach(b => { b.classList.remove('liked','disliked'); });
+    const idx = type === 'like' ? 0 : 1;
+    buttons[idx].classList.add(type === 'like' ? 'liked' : 'disliked');
+
+    // Save feedback to localStorage
+    try {
+        const key = 'nutripoint_feedback_' + recipeId;
+        const existing = JSON.parse(localStorage.getItem('nutripoint_feedback') || '{}');
+        existing[recipeId] = { feedback: type === 'like' ? 'liked' : 'disliked', date: new Date().toISOString().split('T')[0] };
+        localStorage.setItem('nutripoint_feedback', JSON.stringify(existing));
+    } catch(e) {}
+}
+
+// ── Expand / Collapse Directions ─────────────────────────────
+function toggleDetails(id, btn) {
+    const el = document.getElementById(id);
+    const isOpen = el.classList.toggle('open');
+    const arrow = btn.querySelector('span');
+    arrow.textContent = isOpen ? '▲' : '▼';
+    btn.childNodes[1].textContent = isOpen ? ' Hide Details' : ' View Ingredients & Directions';
+}
+
+// ── Stats ─────────────────────────────────────────────────────
+function updateStats() {
+    document.getElementById('stat-recipes').textContent = selectedRecipes.size;
+}
+
+function updateCheckedCount() {
+    const checked = document.querySelectorAll('#shopping-list .m3-checkbox:checked').length;
+    document.getElementById('stat-checked').textContent = checked;
+}
+
+// ── Load saved feedback on init ───────────────────────────────
+function init() {
+    try {
+        const saved = JSON.parse(localStorage.getItem('nutripoint_feedback') || '{}');
+        Object.entries(saved).forEach(([id, data]) => {
+            handleFeedback(id, data.feedback === 'liked' ? 'like' : 'dislike');
+        });
+    } catch(e) {}
+    updateStats();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+
 </body>
 </html>
